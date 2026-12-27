@@ -1,909 +1,152 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Gerak Lurus Beraturan dan Berubah Beraturan — Lab Maya</title>
-  <link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-  <div id="lab-stage" class="lab-stage" role="application" aria-label="Laboratorium Maya Gerak Lurus Beraturan dan Berubah Beraturan">
-
-    <!-- HEADER PERSISTEN -->
-    <header class="stage-header">
-      <div class="header-left">
-        <span class="brand-badge" aria-hidden="true">LAB</span>
-        <div class="header-title-wrap">
-          <span class="header-title">GLB &amp; GLBB</span>
-          <span id="progress-label" class="header-progress" aria-live="polite">Langkah 1 dari 5: Laman Muka</span>
-        </div>
-      </div>
-
-      <nav class="step-nav" aria-label="Navigasi langkah utama">
-        <button type="button" class="step-pill is-active" data-step-btn="cover" data-go-step="cover" aria-current="step">
-          <span class="step-num">1</span>
-          <span class="step-text">Muka</span>
-        </button>
-        <button type="button" class="step-pill" data-step-btn="panduan" data-go-step="panduan">
-          <span class="step-num">2</span>
-          <span class="step-text">Panduan</span>
-        </button>
-        <button type="button" class="step-pill" data-step-btn="simulasi" data-go-step="simulasi">
-          <span class="step-num">3</span>
-          <span class="step-text">Simulasi</span>
-        </button>
-        <button type="button" class="step-pill" data-step-btn="lkpd" data-go-step="lkpd">
-          <span class="step-num">4</span>
-          <span class="step-text">LKPD</span>
-        </button>
-        <button type="button" class="step-pill" data-step-btn="kreator" data-go-step="kreator">
-          <span class="step-num">5</span>
-          <span class="step-text">Kreator</span>
-        </button>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" id="btn-audio-toggle" class="icon-btn" aria-pressed="false" aria-label="Matikan atau aktifkan suara">
-          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
-            <path class="audio-wave" d="M16 8.5c1.5 1 2.4 2.2 2.4 3.5s-.9 2.5-2.4 3.5M18.8 6c2.2 1.6 3.5 3.7 3.5 6s-1.3 4.4-3.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-            <path class="audio-mute-mark" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
-          </svg>
-          <span id="audio-toggle-label" class="icon-btn-label">Suara</span>
-        </button>
-
-        <button type="button" id="btn-fullscreen-toggle" class="icon-btn" aria-label="Mode layar penuh" hidden>
-          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span id="fullscreen-toggle-label" class="icon-btn-label">Layar Penuh</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- AREA UTAMA (BEBAS SCROLL) -->
-    <main class="stage-body">
-
-      <!-- ==================================================
-           LANGKAH 1: LAMAN MUKA (BERSIH DARI NAMA KREATOR & INFO KELAS)
+<!-- ==================================================
+           LANGKAH 3: AKTIVITAS INTERAKTIF (SIMULASI GLB & GLBB)
            ================================================== -->
-      <section class="screen screen-cover" data-screen="cover" aria-labelledby="cover-title">
-        <div class="cover-layout">
-          <div class="cover-copy">
-            <p class="eyebrow-tag">Laboratorium Maya Kinematika Interaktif</p>
-            <h1 id="cover-title" class="cover-title">Gerak Lurus Beraturan dan Berubah Beraturan</h1>
-            <p class="cover-subtitle">
-              Atur posisi awal, kecepatan awal, dan percepatan untuk mengamati lintasan gerak, jejak
-              <em>ticker timer</em>, vektor gerak, serta grafik <em>x&ndash;t</em> dan <em>v&ndash;t</em> secara langsung.
-            </p>
-            <div class="cover-features" aria-label="Fitur utama">
-              <span class="feature-chip">Lintasan 0&ndash;100 m</span>
-              <span class="feature-chip">Grafik Real-Time</span>
-              <span class="feature-chip">Ekspor LKPD (.doc)</span>
-            </div>
-            <div class="cover-actions">
-              <button type="button" class="btn btn-primary btn-lg" data-go-step="simulasi">Mulai Eksperimen</button>
-              <button type="button" class="btn btn-secondary btn-lg" data-go-step="panduan">Panduan &amp; Teori</button>
-            </div>
-          </div>
-
-          <div class="cover-visual">
-            <svg class="hero-svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="hero-svg-title">
-              <title id="hero-svg-title">Ilustrasi lintasan gerak lurus beraturan dan berubah beraturan beserta grafik kecepatan terhadap waktu</title>
-              <defs>
-                <linearGradient id="heroBg" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#e0f2fe"></stop>
-                  <stop offset="65%" stop-color="#f8fafc"></stop>
-                  <stop offset="100%" stop-color="#f1f5f9"></stop>
-                </linearGradient>
-                <linearGradient id="areaGlbb" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#c2410c" stop-opacity="0.22"></stop>
-                  <stop offset="100%" stop-color="#c2410c" stop-opacity="0.03"></stop>
-                </linearGradient>
-                <marker id="arrHeroBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 1 L10 5 L0 9 z" fill="#0284c7"></path>
-                </marker>
-                <marker id="arrHeroOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 1 L10 5 L0 9 z" fill="#c2410c"></path>
-                </marker>
-              </defs>
-
-              <rect x="0" y="0" width="640" height="420" rx="20" fill="url(#heroBg)"></rect>
-
-              <!-- Panel Grafik Preview v-t -->
-              <rect x="34" y="24" width="572" height="202" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
-              <text x="58" y="49" fill="#475569" font-size="14" font-weight="700" font-family="sans-serif">Pratinjau Grafik v&ndash;t &amp; Pola Pita</text>
-              <g stroke="#e2e8f0" stroke-width="1.2">
-                <line x1="82" y1="68" x2="574" y2="68"></line>
-                <line x1="82" y1="106" x2="574" y2="106"></line>
-                <line x1="82" y1="144" x2="574" y2="144"></line>
-                <line x1="82" y1="182" x2="574" y2="182"></line>
-                <line x1="180" y1="62" x2="180" y2="196"></line>
-                <line x1="278" y1="62" x2="278" y2="196"></line>
-                <line x1="376" y1="62" x2="376" y2="196"></line>
-                <line x1="474" y1="62" x2="474" y2="196"></line>
-              </g>
-              <!-- Arsir luas GLBB -->
-              <polygon points="82,196 554,72 554,196" fill="url(#areaGlbb)"></polygon>
-              <!-- Sumbu -->
-              <line x1="82" y1="196" x2="582" y2="196" stroke="#334155" stroke-width="2.5"></line>
-              <line x1="82" y1="58" x2="82" y2="196" stroke="#334155" stroke-width="2.5"></line>
-              <text x="64" y="76" fill="#334155" font-size="15" font-weight="800" font-style="italic" font-family="sans-serif">v</text>
-              <text x="585" y="201" fill="#334155" font-size="15" font-weight="800" font-style="italic" font-family="sans-serif">t</text>
-              <!-- Garis GLB (datar) dan GLBB (miring naik) -->
-              <line x1="82" y1="136" x2="554" y2="136" stroke="#0284c7" stroke-width="5" stroke-linecap="round"></line>
-              <line x1="82" y1="196" x2="554" y2="72" stroke="#c2410c" stroke-width="5" stroke-linecap="round"></line>
-              <!-- Label badge kurva -->
-              <rect x="462" y="109" width="84" height="23" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"></rect>
-              <text x="504" y="125" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="800" font-family="sans-serif">GLB (a = 0)</text>
-              <rect x="332" y="64" width="114" height="23" rx="11" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"></rect>
-              <text x="389" y="80" text-anchor="middle" fill="#c2410c" font-size="12" font-weight="800" font-family="sans-serif">GLBB (a &gt; 0)</text>
-              <text x="488" y="184" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="700" font-family="sans-serif">Luas = &Delta;x</text>
-
-              <!-- Lintasan Atas: GLB + Mobil Uji -->
-              <text x="46" y="253" fill="#0369a1" font-size="13" font-weight="800" font-family="sans-serif">GLB &bull; Kecepatan Konstan</text>
-              <rect x="44" y="284" width="552" height="11" rx="5.5" fill="#334155"></rect>
-              <g stroke="#94a3b8" stroke-width="1.5">
-                <line x1="80" y1="284" x2="80" y2="295"></line>
-                <line x1="180" y1="284" x2="180" y2="295"></line>
-                <line x1="280" y1="284" x2="280" y2="295"></line>
-                <line x1="380" y1="284" x2="380" y2="295"></line>
-                <line x1="480" y1="284" x2="480" y2="295"></line>
-              </g>
-              <!-- Pita ticker timer seragam -->
-              <rect x="64" y="301" width="500" height="16" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"></rect>
-              <g fill="#0284c7">
-                <circle cx="80" cy="309" r="4.5"></circle>
-                <circle cx="144" cy="309" r="4.5"></circle>
-                <circle cx="208" cy="309" r="4.5"></circle>
-                <circle cx="272" cy="309" r="4.5"></circle>
-                <circle cx="336" cy="309" r="4.5"></circle>
-                <circle cx="400" cy="309" r="4.5"></circle>
-                <circle cx="464" cy="309" r="4.5"></circle>
-              </g>
-              <!-- Mobil uji GLB -->
-              <path d="M430 278 L430 266 Q430 262 436 262 L448 262 L458 251 L486 251 L496 262 L506 264 Q512 265 512 271 L512 278 Z" fill="#0284c7"></path>
-              <path d="M459 254 L483 254 L490 262 L452 262 Z" fill="#e0f2fe"></path>
-              <circle cx="448" cy="280" r="8" fill="#0f172a"></circle>
-              <circle cx="448" cy="280" r="3.2" fill="#e2e8f0"></circle>
-              <circle cx="494" cy="280" r="8" fill="#0f172a"></circle>
-              <circle cx="494" cy="280" r="3.2" fill="#e2e8f0"></circle>
-              <line x1="518" y1="266" x2="572" y2="266" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arrHeroBlue)"></line>
-              <text x="544" y="258" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="800" font-style="italic" font-family="sans-serif">v</text>
-
-              <!-- Lintasan Bawah: GLBB + Troli Dinamika -->
-              <text x="46" y="340" fill="#c2410c" font-size="13" font-weight="800" font-family="sans-serif">GLBB &bull; Percepatan Tetap (Makin Renggang)</text>
-              <rect x="44" y="370" width="552" height="11" rx="5.5" fill="#334155"></rect>
-              <rect x="64" y="387" width="500" height="16" rx="4" fill="#ffffff" stroke="#fed7aa" stroke-width="1.5"></rect>
-              <!-- Pita ticker timer melebar eksak -->
-              <g fill="#c2410c">
-                <circle cx="80" cy="395" r="4.5"></circle>
-                <circle cx="100" cy="395" r="4.5"></circle>
-                <circle cx="136" cy="395" r="4.5"></circle>
-                <circle cx="188" cy="395" r="4.5"></circle>
-                <circle cx="256" cy="395" r="4.5"></circle>
-                <circle cx="340" cy="395" r="4.5"></circle>
-                <circle cx="440" cy="395" r="4.5"></circle>
-              </g>
-              <!-- Troli dinamika GLBB -->
-              <rect x="404" y="344" width="72" height="20" rx="5" fill="#c2410c"></rect>
-              <rect x="416" y="336" width="26" height="8" rx="2" fill="#9a3412"></rect>
-              <circle cx="420" cy="367" r="7.5" fill="#0f172a"></circle>
-              <circle cx="420" cy="367" r="3" fill="#e2e8f0"></circle>
-              <circle cx="460" cy="367" r="7.5" fill="#0f172a"></circle>
-              <circle cx="460" cy="367" r="3" fill="#e2e8f0"></circle>
-              <line x1="482" y1="350" x2="564" y2="350" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arrHeroBlue)"></line>
-              <line x1="482" y1="362" x2="528" y2="362" stroke="#c2410c" stroke-width="3.2" marker-end="url(#arrHeroOrange)"></line>
-              <text x="571" y="354" fill="#0369a1" font-size="12" font-weight="800" font-style="italic" font-family="sans-serif">v</text>
-              <text x="536" y="366" fill="#c2410c" font-size="12" font-weight="800" font-style="italic" font-family="sans-serif">a</text>
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================
-           LANGKAH 2: PANDUAN & TEORI (2 TAB, 6 SUB-HALAMAN)
-           ================================================== -->
-      <section class="screen" data-screen="panduan" hidden aria-label="Panduan dan Materi Teori">
-        <div class="screen-toolbar">
-          <div class="tab-bar" role="tablist" aria-label="Pilih bagian panduan">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-btn="teori">
-              Teori Ringkas (4 Hal)
-            </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-btn="prosedur">
-              Panduan &amp; Prosedur (2 Hal)
-            </button>
-          </div>
-          <span class="toolbar-hint">Gunakan tombol Halaman Sebelumnya / Selanjutnya</span>
-        </div>
-
-        <!-- TAB 1: TEORI RINGKAS (4 Sub-halaman) -->
-        <div class="tab-panel" data-tab-panel="teori" data-page-scope="panduan:teori" role="tabpanel">
-
-          <!-- TEORI HAL 1: Besaran Gerak Lurus -->
-          <article class="subpage" data-subpage="0">
-            <div class="subpage-body card-grid-2">
-              <div class="card card-compact">
-                <h2 class="card-title">1. Besaran Dasar Gerak Lurus</h2>
-                <div class="concept-list">
-                  <div class="concept-item">
-                    <span class="concept-label">Posisi (<em>x</em>, <em>x</em><sub>0</sub>) &mdash; meter</span>
-                    <p class="concept-desc">Letak suatu benda pada lintasan lurus terhadap titik acuan 0 m.</p>
-                  </div>
-                  <div class="concept-item">
-                    <span class="concept-label">Perpindahan (&Delta;<em>x</em>) vs Jarak (<em>s</em>)</span>
-                    <p class="concept-desc"><strong>&Delta;<em>x</em> = <em>x</em> &minus; <em>x</em><sub>0</sub></strong> memiliki arah (vektor, bisa +/&minus;); <strong>jarak</strong> hanya panjang total lintasan (skalar).</p>
-                  </div>
-                  <div class="concept-item">
-                    <span class="concept-label">Kecepatan (<em>v</em>) vs Kelajuan</span>
-                    <p class="concept-desc"><strong><em>v</em> = &Delta;<em>x</em> / &Delta;<em>t</em></strong> (m/s) menyatakan cepat dan arah gerak; kelajuan tidak memuat arah.</p>
-                  </div>
-                  <div class="concept-item">
-                    <span class="concept-label">Percepatan (<em>a</em>) &mdash; m/s<sup>2</sup></span>
-                    <p class="concept-desc">Laju perubahan kecepatan tiap detik: <strong><em>a</em> = &Delta;<em>v</em> / &Delta;<em>t</em></strong>.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card card-tinted card-compact">
-                <h3 class="card-title">Ilustrasi Sumbu Posisi &amp; Perpindahan</h3>
-                <div class="svg-frame">
-                  <svg class="diagram-svg" viewBox="0 0 460 270" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sumbu horizontal menunjukkan posisi awal 20 meter, posisi akhir 70 meter, dan perpindahan positif 50 meter">
-                    <defs>
-                      <marker id="arrPosBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M0 1 L10 5 L0 9 z" fill="#0369a1"></path>
-                      </marker>
-                      <marker id="arrPosOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M0 1 L10 5 L0 9 z" fill="#c2410c"></path>
-                      </marker>
-                    </defs>
-                    <rect x="4" y="4" width="452" height="262" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2"></rect>
-                    <!-- Arah sumbu -->
-                    <text x="230" y="30" text-anchor="middle" fill="#0c4a6e" font-size="13" font-weight="800" font-family="sans-serif">Gerak ke kanan = positif (+) &bull; Gerak ke kiri = negatif (&minus;)</text>
-
-                    <!-- Panah perpindahan -->
-                    <line x1="112" y1="68" x2="310" y2="68" stroke="#0369a1" stroke-width="4" marker-end="url(#arrPosBlue)"></line>
-                    <rect x="148" y="45" width="128" height="21" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"></rect>
-                    <text x="212" y="60" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="800" font-family="sans-serif">&Delta;x = 70 &minus; 20 = +50 m</text>
-
-                    <!-- Troli awal (bayangan) -->
-                    <rect x="92" y="88" width="40" height="16" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,2"></rect>
-                    <circle cx="101" cy="107" r="4.5" fill="#64748b"></circle>
-                    <circle cx="123" cy="107" r="4.5" fill="#64748b"></circle>
-                    <text x="112" y="82" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" font-family="sans-serif">x&#8320; = 20 m</text>
-
-                    <!-- Troli akhir -->
-                    <rect x="292" y="88" width="40" height="16" rx="4" fill="#0284c7"></rect>
-                    <circle cx="301" cy="107" r="4.5" fill="#0f172a"></circle>
-                    <circle cx="323" cy="107" r="4.5" fill="#0f172a"></circle>
-                    <text x="312" y="82" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800" font-family="sans-serif">x = 70 m</text>
-
-                    <!-- Mistar lintasan 0-100 m -->
-                    <line x1="28" y1="120" x2="432" y2="120" stroke="#334155" stroke-width="3.5"></line>
-                    <g stroke="#334155" stroke-width="2">
-                      <line x1="32" y1="114" x2="32" y2="128"></line>
-                      <line x1="112" y1="114" x2="112" y2="128"></line>
-                      <line x1="192" y1="114" x2="192" y2="128"></line>
-                      <line x1="272" y1="114" x2="272" y2="128"></line>
-                      <line x1="352" y1="114" x2="352" y2="128"></line>
-                      <line x1="428" y1="114" x2="428" y2="128"></line>
-                    </g>
-                    <g fill="#334155" font-size="11" font-weight="700" font-family="sans-serif" text-anchor="middle">
-                      <text x="32" y="143">0 m</text>
-                      <text x="112" y="143">20 m</text>
-                      <text x="192" y="143">40 m</text>
-                      <text x="272" y="143">60 m</text>
-                      <text x="352" y="143">80 m</text>
-                      <text x="424" y="143">100 m</text>
-                    </g>
-                    <text x="32" y="156" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700" font-family="sans-serif">Acuan</text>
-
-                    <!-- Perbandingan Jarak vs Perpindahan (bolak-balik) -->
-                    <rect x="20" y="168" width="420" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
-                    <text x="34" y="187" fill="#0f172a" font-size="11.5" font-weight="800" font-family="sans-serif">Contoh Benda Berbalik Arah (20 m &rarr; 80 m &rarr; 50 m):</text>
-                    <line x1="112" y1="205" x2="348" y2="205" stroke="#0284c7" stroke-width="3" marker-end="url(#arrPosBlue)"></line>
-                    <text x="230" y="200" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700" font-family="sans-serif">pergi +60 m</text>
-                    <line x1="350" y1="219" x2="236" y2="219" stroke="#c2410c" stroke-width="3" marker-end="url(#arrPosOrange)"></line>
-                    <text x="293" y="233" text-anchor="middle" fill="#c2410c" font-size="10.5" font-weight="700" font-family="sans-serif">balik &minus;30 m</text>
-                    <text x="34" y="244" fill="#334155" font-size="11" font-weight="700" font-family="sans-serif">Jarak total s = 60 + 30 = 90 m &nbsp;|&nbsp; Perpindahan &Delta;x = 50 &minus; 20 = +30 m</text>
-                  </svg>
-                </div>
-                <div class="legend-strip">
-                  <span class="pill-tag pill-blue">Vektor: punya besar &amp; arah (&Delta;x, v, a)</span>
-                  <span class="pill-tag pill-slate">Skalar: hanya besar (jarak, kelajuan, waktu)</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- TEORI HAL 2: GLB -->
-          <article class="subpage" data-subpage="1" hidden>
-            <div class="subpage-body card-grid-2">
-              <div class="card card-compact">
-                <h2 class="card-title">2. Gerak Lurus Beraturan (GLB)</h2>
-                <div class="callout-box callout-blue">
-                  <strong>Syarat utama GLB:</strong> benda melaju di lintasan lurus dengan <strong>percepatan <em>a</em> = 0</strong> sehingga <strong>kecepatan <em>v</em> selalu konstan</strong>.
-                </div>
-                <div class="formula-grid">
-                  <div class="formula-tile formula-blue">
-                    <span class="formula-math"><em>x</em>(<em>t</em>) = <em>x</em><sub>0</sub> + <em>v</em> &middot; <em>t</em></span>
-                    <span class="formula-note">Posisi saat waktu <em>t</em></span>
-                  </div>
-                  <div class="formula-tile formula-blue">
-                    <span class="formula-math"><em>s</em> = <em>v</em> &middot; <em>t</em></span>
-                    <span class="formula-note">Jarak bila mulai dari <em>x</em><sub>0</sub> = 0</span>
-                  </div>
-                  <div class="formula-tile formula-blue">
-                    <span class="formula-math"><em>v</em> = &Delta;<em>x</em> / &Delta;<em>t</em></span>
-                    <span class="formula-note">Kecepatan tetap tiap detik</span>
-                  </div>
-                </div>
-                <p class="card-text-sm">
-                  <strong>Ciri khas:</strong> setiap selang waktu sama (&Delta;<em>t</em>), perpindahan (&Delta;<em>x</em>) selalu sama besar. Contohnya adalah kereta di rel lurus datar dengan laju jelajah tetap.
-                </p>
-              </div>
-
-              <div class="card card-tinted card-compact">
-                <h3 class="card-title">Pita <em>Ticker Timer</em> &amp; Grafik GLB</h3>
-                <div class="svg-frame">
-                  <svg class="diagram-svg" viewBox="0 0 460 270" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pita ticker timer GLB dengan jarak titik seragam serta grafik x-t miring lurus dan grafik v-t datar">
-                    <rect x="4" y="4" width="452" height="262" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2"></rect>
-
-                    <!-- Ticker Tape GLB -->
-                    <text x="20" y="27" fill="#0369a1" font-size="12.5" font-weight="800" font-family="sans-serif">Pita Ticker Timer GLB (Jarak Titik Seragam)</text>
-                    <rect x="20" y="38" width="420" height="44" rx="8" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2"></rect>
-                    <g fill="#0284c7">
-                      <circle cx="52" cy="60" r="6"></circle>
-                      <circle cx="110" cy="60" r="6"></circle>
-                      <circle cx="168" cy="60" r="6"></circle>
-                      <circle cx="226" cy="60" r="6"></circle>
-                      <circle cx="284" cy="60" r="6"></circle>
-                      <circle cx="342" cy="60" r="6"></circle>
-                      <circle cx="400" cy="60" r="6"></circle>
-                    </g>
-                    <g stroke="#0c4a6e" stroke-width="1.5">
-                      <path d="M52 72 L52 77 L110 77 L110 72"></path>
-                      <path d="M110 72 L110 77 L168 77 L168 72"></path>
-                      <path d="M168 72 L168 77 L226 77 L226 72"></path>
-                    </g>
-                    <text x="81" y="96" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="700" font-family="sans-serif">&Delta;x</text>
-                    <text x="139" y="96" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="700" font-family="sans-serif">&Delta;x</text>
-                    <text x="197" y="96" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="700" font-family="sans-serif">&Delta;x</text>
-                    <text x="330" y="96" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" font-family="sans-serif">t = 0 &rarr; arah gerak benda</text>
-
-                    <!-- Grafik x-t (kiri) -->
-                    <rect x="20" y="109" width="202" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
-                    <text x="121" y="128" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800" font-family="sans-serif">Grafik x&ndash;t (Linear)</text>
-                    <line x1="48" y1="226" x2="202" y2="226" stroke="#334155" stroke-width="2"></line>
-                    <line x1="48" y1="140" x2="48" y2="226" stroke="#334155" stroke-width="2"></line>
-                    <line x1="48" y1="204" x2="188" y2="148" stroke="#0284c7" stroke-width="4" stroke-linecap="round"></line>
-                    <circle cx="48" cy="204" r="4" fill="#0c4a6e"></circle>
-                    <text x="33" y="207" fill="#0c4a6e" font-size="10.5" font-weight="700" font-family="sans-serif">x&#8320;</text>
-                    <text x="35" y="150" fill="#334155" font-size="11" font-weight="800" font-style="italic" font-family="sans-serif">x</text>
-                    <text x="206" y="230" fill="#334155" font-size="11" font-weight="800" font-style="italic" font-family="sans-serif">t</text>
-                    <text x="126" y="245" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700" font-family="sans-serif">Kemiringan (gradien) = v</text>
-
-                    <!-- Grafik v-t (kanan) -->
-                    <rect x="238" y="109" width="202" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"></rect>
-                    <text x="339" y="128" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800" font-family="sans-serif">Grafik v&ndash;t (Datar)</text>
-                    <rect x="266" y="168" width="136" height="58" fill="#bae6fd" opacity="0.65"></rect>
-                    <line x1="266" y1="226" x2="420" y2="226" stroke="#334155" stroke-width="2"></line>
-                    <line x1="266" y1="140" x2="266" y2="226" stroke="#334155" stroke-width="2"></line>
-                    <line x1="266" y1="168" x2="402" y2="168" stroke="#0284c7" stroke-width="4" stroke-linecap="round"></line>
-                    <text x="253" y="150" fill="#334155" font-size="11" font-weight="800" font-style="italic" font-family="sans-serif">v</text>
-                    <text x="424" y="230" fill="#334155" font-size="11" font-weight="800" font-style="italic" font-family="sans-serif">t</text>
-                    <text x="334" y="201" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="800" font-family="sans-serif">Luas = v &middot; t = &Delta;x</text>
-                    <text x="339" y="245" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700" font-family="sans-serif">Gradien datar &rArr; a = 0</text>
-                  </svg>
-                </div>
-                <div class="legend-strip">
-                  <span class="pill-tag pill-blue">Semakin curam grafik x&ndash;t &rArr; makin cepat</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- TEORI HAL 3: GLBB -->
-          <article class="subpage" data-subpage="2" hidden>
-            <div class="subpage-body card-grid-2">
-              <div class="card card-compact">
-                <h2 class="card-title">3. Gerak Lurus Berubah Beraturan (GLBB)</h2>
-                <div class="callout-box callout-orange">
-                  <strong>Syarat utama GLBB:</strong> kecepatan berubah secara teratur tiap detik karena <strong>percepatan <em>a</em> konstan (<em>a</em> &ne; 0)</strong>.
-                </div>
-                <div class="formula-grid">
-                  <div class="formula-tile formula-orange">
-                    <span class="formula-math"><em>v</em><sub>t</sub> = <em>v</em><sub>0</sub> + <em>a</em> &middot; <em>t</em></span>
-                    <span class="formula-note">Kecepatan setelah <em>t</em> sekon</span>
-                  </div>
-                  <div class="formula-tile formula-orange">
-                    <span class="formula-math"><em>x</em>(<em>t</em>) = <em>x</em><sub>0</sub> + <em>v</em><sub>0</sub><em>t</em> + &frac12;<em>at</em><sup>2</sup></span>
-                    <span class="formula-note">Posisi benda (kurva parabola)</span>
-                  </div>
-                  <div class="formula-tile formula-orange">
-                    <span class="formula-math"><em>v</em><sub>t</sub><sup>2</sup> = <em>v</em><sub>0</sub><sup>2</sup> + 2<em>a</em>&Delta;<em>x</em></span>
-                    <span class="formula-note">Tanpa besaran waktu <em>t</em></span>
-                  </div>
-                </div>
-                <div class="mini-note">
-                  <strong>Kasus Pengereman (berhenti, <em>v</em><sub>t</sub> = 0, <em>a</em> &lt; 0):</strong>
-                  <em>t</em><sub>henti</sub> = &minus;<em>v</em><sub>0</sub> / <em>a</em> &nbsp;dan&nbsp; <em>s</em><sub>henti</sub> = &minus;<em>v</em><sub>0</sub><sup>2</sup> / (2<em>a</em>).
-                </div>
-              </div>
-
-              <div class="card card-tinted card-compact">
-                <h3 class="card-title">Arah Vektor Kecepatan &amp; Percepatan</h3>
-                <div class="svg-frame">
-                  <svg class="diagram-svg" viewBox="0 0 460 270" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Perbandingan GLBB dipercepat saat vektor v dan a searah dengan GLBB diperlambat saat vektor v dan a berlawanan arah">
-                    <defs>
-                      <marker id="arrVBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M0 1 L10 5 L0 9 z" fill="#0284c7"></path>
-                      </marker>
-                      <marker id="arrAOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                        <path d="M0 1 L10 5 L0 9 z" fill="#c2410c"></path>
-                      </marker>
-                    </defs>
-                    <rect x="4" y="4" width="452" height="262" rx="12" fill="#ffffff" stroke="#fed7aa" stroke-width="2"></rect>
-
-                    <!-- Kasus 1: Dipercepat -->
-                    <rect x="18" y="18" width="424" height="106" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"></rect>
-                    <text x="32" y="38" fill="#0369a1" font-size="13" font-weight="800" font-family="sans-serif">GLBB Dipercepat: arah v dan a SEARAH</text>
-                    <rect x="32" y="60" width="54" height="20" rx="5" fill="#0284c7"></rect>
-                    <circle cx="44" cy="83" r="6" fill="#0f172a"></circle>
-                    <circle cx="74" cy="83" r="6" fill="#0f172a"></circle>
-                    <line x1="94" y1="65" x2="176" y2="65" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arrVBlue)"></line>
-                    <text x="182" y="69" fill="#0369a1" font-size="12" font-weight="800" font-family="sans-serif">v (bertambah)</text>
-                    <line x1="94" y1="79" x2="146" y2="79" stroke="#c2410c" stroke-width="3" marker-end="url(#arrAOrange)"></line>
-                    <text x="152" y="83" fill="#c2410c" font-size="12" font-weight="800" font-family="sans-serif">a (+)</text>
-                    <!-- Ticker dots makin renggang -->
-                    <line x1="32" y1="92" x2="424" y2="92" stroke="#94a3b8" stroke-width="2"></line>
-                    <g fill="#0284c7">
-                      <circle cx="40" cy="107" r="4.5"></circle>
-                      <circle cx="56" cy="107" r="4.5"></circle>
-                      <circle cx="86" cy="107" r="4.5"></circle>
-                      <circle cx="130" cy="107" r="4.5"></circle>
-                      <circle cx="188" cy="107" r="4.5"></circle>
-                      <circle cx="260" cy="107" r="4.5"></circle>
-                      <circle cx="346" cy="107" r="4.5"></circle>
-                    </g>
-                    <text x="424" y="111" text-anchor="end" fill="#0c4a6e" font-size="10.5" font-weight="700" font-family="sans-serif">v&#8320;=2 &rarr; v&#8348;=10 m/s</text>
-
-                    <!-- Kasus 2: Diperlambat / Pengereman -->
-                    <rect x="18" y="138" width="424" height="106" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"></rect>
-                    <text x="32" y="158" fill="#c2410c" font-size="13" font-weight="800" font-family="sans-serif">GLBB Diperlambat (Pengereman): arah v dan a BERLAWANAN</text>
-                    <rect x="134" y="180" width="54" height="20" rx="5" fill="#c2410c"></rect>
-                    <circle cx="146" cy="203" r="6" fill="#0f172a"></circle>
-                    <circle cx="176" cy="203" r="6" fill="#0f172a"></circle>
-                    <line x1="196" y1="187" x2="278" y2="187" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arrVBlue)"></line>
-                    <text x="285" y="191" fill="#0369a1" font-size="12" font-weight="800" font-family="sans-serif">v (berkurang)</text>
-                    <line x1="126" y1="191" x2="72" y2="191" stroke="#c2410c" stroke-width="3" marker-end="url(#arrAOrange)"></line>
-                    <text x="32" y="195" fill="#c2410c" font-size="12" font-weight="800" font-family="sans-serif">a (&minus;)</text>
-                    <!-- Ticker dots makin rapat -->
-                    <line x1="32" y1="212" x2="424" y2="212" stroke="#94a3b8" stroke-width="2"></line>
-                    <g fill="#c2410c">
-                      <circle cx="40" cy="227" r="4.5"></circle>
-                      <circle cx="126" cy="227" r="4.5"></circle>
-                      <circle cx="198" cy="227" r="4.5"></circle>
-                      <circle cx="256" cy="227" r="4.5"></circle>
-                      <circle cx="300" cy="227" r="4.5"></circle>
-                      <circle cx="330" cy="227" r="4.5"></circle>
-                      <circle cx="346" cy="227" r="4.5"></circle>
-                    </g>
-                    <text x="424" y="231" text-anchor="end" fill="#9a3412" font-size="10.5" font-weight="700" font-family="sans-serif">v&#8320;=16 &rarr; 0 m/s</text>
-
-                    <text x="230" y="259" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700" font-family="sans-serif">Ingat: tanda &ldquo;&minus;&rdquo; menyatakan arah ke kiri acuan, belum tentu selalu melambat!</text>
-                  </svg>
-                </div>
-                <div class="legend-strip">
-                  <span class="pill-tag pill-blue">v dan a searah &rArr; laju naik</span>
-                  <span class="pill-tag pill-orange">v dan a berlawanan &rArr; laju turun</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- TEORI HAL 4: Interpretasi Grafik & Pola Ticker Timer -->
-          <article class="subpage" data-subpage="3" hidden>
-            <div class="subpage-body card-grid-2">
-              <div class="card card-compact">
-                <h2 class="card-title">4. Membaca Grafik <em>x&ndash;t</em> &amp; <em>v&ndash;t</em></h2>
-                <div class="svg-frame">
-                  <svg class="diagram-svg" viewBox="0 0 460 255" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dua grafik yang menunjukkan gradien x-t sebagai kecepatan, gradien v-t sebagai percepatan, dan luas di bawah kurva v-t sebagai perpindahan">
-                    <rect x="4" y="4" width="452" height="247" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"></rect>
-
-                    <!-- Grafik x-t parabola + gradien -->
-                    <rect x="18" y="18" width="204" height="219" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
-                    <text x="120" y="38" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800" font-family="sans-serif">Grafik x&ndash;t (Parabola)</text>
-                    <line x1="42" y1="184" x2="202" y2="184" stroke="#334155" stroke-width="2"></line>
-                    <line x1="42" y1="54" x2="42" y2="184" stroke="#334155" stroke-width="2"></line>
-                    <path d="M42 184 Q 124 176 192 66" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round"></path>
-                    <!-- Garis singgung / gradien -->
-                    <line x1="100" y1="182" x2="188" y2="86" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5,3"></line>
-                    <circle cx="144" cy="134" r="5" fill="#0284c7"></circle>
-                    <text x="30" y="64" fill="#334155" font-size="11.5" font-weight="800" font-style="italic" font-family="sans-serif">x</text>
-                    <text x="206" y="188" fill="#334155" font-size="11.5" font-weight="800" font-style="italic" font-family="sans-serif">t</text>
-                    <rect x="30" y="196" width="180" height="32" rx="6" fill="#e0f2fe"></rect>
-                    <text x="120" y="210" text-anchor="middle" fill="#0c4a6e" font-size="10.8" font-weight="800" font-family="sans-serif">Gradien garis singgung</text>
-                    <text x="120" y="223" text-anchor="middle" fill="#0369a1" font-size="10.8" font-weight="700" font-family="sans-serif">= Kecepatan sesaat (v)</text>
-
-                    <!-- Grafik v-t ramp + gradien + luas trapesium -->
-                    <rect x="238" y="18" width="204" height="219" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"></rect>
-                    <text x="340" y="38" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800" font-family="sans-serif">Grafik v&ndash;t (Trapesium)</text>
-                    <polygon points="262,150 406,74 406,184 262,184" fill="#fed7aa" opacity="0.65"></polygon>
-                    <line x1="262" y1="184" x2="422" y2="184" stroke="#334155" stroke-width="2"></line>
-                    <line x1="262" y1="54" x2="262" y2="184" stroke="#334155" stroke-width="2"></line>
-                    <line x1="262" y1="150" x2="406" y2="74" stroke="#c2410c" stroke-width="4" stroke-linecap="round"></line>
-                    <!-- Segitiga kemiringan -->
-                    <polyline points="298,131 362,131 362,97" fill="none" stroke="#0c4a6e" stroke-width="2" stroke-dasharray="4,2"></polyline>
-                    <text x="330" y="144" text-anchor="middle" fill="#0c4a6e" font-size="10" font-weight="800" font-family="sans-serif">&Delta;t</text>
-                    <text x="372" y="118" fill="#0c4a6e" font-size="10" font-weight="800" font-family="sans-serif">&Delta;v</text>
-                    <text x="250" y="64" fill="#334155" font-size="11.5" font-weight="800" font-style="italic" font-family="sans-serif">v</text>
-                    <text x="426" y="188" fill="#334155" font-size="11.5" font-weight="800" font-style="italic" font-family="sans-serif">t</text>
-                    <text x="350" y="172" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="800" font-family="sans-serif">Luas arsir = &Delta;x</text>
-                    <rect x="250" y="196" width="180" height="32" rx="6" fill="#ffedd5"></rect>
-                    <text x="340" y="210" text-anchor="middle" fill="#9a3412" font-size="10.8" font-weight="800" font-family="sans-serif">Gradien (&Delta;v / &Delta;t) = a</text>
-                    <text x="340" y="223" text-anchor="middle" fill="#c2410c" font-size="10.8" font-weight="700" font-family="sans-serif">Luas di bawah kurva = &Delta;x</text>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="card card-compact">
-                <h3 class="card-title">Tabel Pola Pita <em>Ticker Timer</em> &amp; Grafik</h3>
-                <table class="summary-table">
-                  <thead>
-                    <tr>
-                      <th>Jenis Gerak</th>
-                      <th>Pola Titik (<em>t</em> = 0 &rarr;)</th>
-                      <th>Grafik <em>x&ndash;t</em></th>
-                      <th>Grafik <em>v&ndash;t</em></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><span class="badge badge-a">GLB</span><br><small><em>a</em> = 0</small></td>
-                      <td>
-                        <svg class="mini-tape" viewBox="0 0 124 22" role="img" aria-label="Pola titik berjarak sama">
-                          <rect x="2" y="2" width="120" height="18" rx="4" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"></rect>
-                          <circle cx="15" cy="11" r="3.4" fill="#0284c7"></circle>
-                          <circle cx="34" cy="11" r="3.4" fill="#0284c7"></circle>
-                          <circle cx="53" cy="11" r="3.4" fill="#0284c7"></circle>
-                          <circle cx="72" cy="11" r="3.4" fill="#0284c7"></circle>
-                          <circle cx="91" cy="11" r="3.4" fill="#0284c7"></circle>
-                          <circle cx="110" cy="11" r="3.4" fill="#0284c7"></circle>
-                        </svg>
-                      </td>
-                      <td>Lurus miring</td>
-                      <td>Garis datar</td>
-                    </tr>
-                    <tr>
-                      <td><span class="badge badge-b">GLBB +</span><br><small>Dipercepat</small></td>
-                      <td>
-                        <svg class="mini-tape" viewBox="0 0 124 22" role="img" aria-label="Pola titik makin renggang">
-                          <rect x="2" y="2" width="120" height="18" rx="4" fill="#fff7ed" stroke="#fdba74" stroke-width="1"></rect>
-                          <circle cx="13" cy="11" r="3.4" fill="#c2410c"></circle>
-                          <circle cx="20" cy="11" r="3.4" fill="#c2410c"></circle>
-                          <circle cx="32" cy="11" r="3.4" fill="#c2410c"></circle>
-                          <circle cx="49" cy="11" r="3.4" fill="#c2410c"></circle>
-                          <circle cx="74" cy="11" r="3.4" fill="#c2410c"></circle>
-                          <circle cx="109" cy="11" r="3.4" fill="#c2410c"></circle>
-                        </svg>
-                      </td>
-                      <td>Parabola menanjak</td>
-                      <td>Miring naik</td>
-                    </tr>
-                    <tr>
-                      <td><span class="badge badge-warn">GLBB &minus;</span><br><small>Diperlambat</small></td>
-                      <td>
-                        <svg class="mini-tape" viewBox="0 0 124 22" role="img" aria-label="Pola titik makin rapat">
-                          <rect x="2" y="2" width="120" height="18" rx="4" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"></rect>
-                          <circle cx="13" cy="11" r="3.4" fill="#b45309"></circle>
-                          <circle cx="48" cy="11" r="3.4" fill="#b45309"></circle>
-                          <circle cx="73" cy="11" r="3.4" fill="#b45309"></circle>
-                          <circle cx="90" cy="11" r="3.4" fill="#b45309"></circle>
-                          <circle cx="102" cy="11" r="3.4" fill="#b45309"></circle>
-                          <circle cx="109" cy="11" r="3.4" fill="#b45309"></circle>
-                        </svg>
-                      </td>
-                      <td>Parabola melandai</td>
-                      <td>Miring turun</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <div class="callout-box callout-blue callout-spaced">
-                  <strong>Tips membaca pita:</strong> selalu baca titik mulai dari waktu awal (<em>t</em> = 0, ujung tempat gerak dimulai) searah gerak benda agar tidak terbalik membedakan dipercepat vs diperlambat.
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- TAB 2: PANDUAN & PROSEDUR (2 Sub-halaman) -->
-        <div class="tab-panel" data-tab-panel="prosedur" data-page-scope="panduan:prosedur" role="tabpanel" hidden>
-
-          <!-- PROSEDUR HAL 1: Pengenalan Alat & Interaksi IFP -->
-          <article class="subpage" data-subpage="0">
-            <div class="subpage-body card-grid-2">
-              <div class="card card-tinted card-compact">
-                <h2 class="card-title">Peta Tata Letak Simulasi</h2>
-                <div class="svg-frame">
-                  <svg class="diagram-svg" viewBox="0 0 460 262" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Peta tata letak ruang simulasi dengan nomor alat 1 sampai 6">
-                    <rect x="6" y="6" width="448" height="250" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"></rect>
-
-                    <!-- Area Lintasan -->
-                    <rect x="18" y="18" width="268" height="162" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"></rect>
-                    <text x="30" y="38" fill="#0c4a6e" font-size="11.5" font-weight="800" font-family="sans-serif">Lintasan Lurus 0&ndash;100 m</text>
-                    <rect x="210" y="24" width="66" height="20" rx="5" fill="#0f172a"></rect>
-                    <text x="243" y="38" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="800" font-family="monospace">t = 4.00 s</text>
-                    <rect x="30" y="102" width="244" height="10" rx="4" fill="#334155"></rect>
-                    <rect x="86" y="80" width="48" height="19" rx="4" fill="#0284c7"></rect>
-                    <line x1="138" y1="88" x2="188" y2="88" stroke="#0284c7" stroke-width="3"></line>
-                    <line x1="138" y1="96" x2="168" y2="96" stroke="#c2410c" stroke-width="3"></line>
-                    <rect x="30" y="124" width="244" height="18" rx="4" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"></rect>
-                    <g fill="#0284c7">
-                      <circle cx="48" cy="133" r="3.5"></circle>
-                      <circle cx="76" cy="133" r="3.5"></circle>
-                      <circle cx="114" cy="133" r="3.5"></circle>
-                      <circle cx="164" cy="133" r="3.5"></circle>
-                    </g>
-                    <!-- Pin 1, 2, 3, 4, 5 -->
-                    <circle cx="52" cy="96" r="11" fill="#0369a1"></circle>
-                    <text x="52" y="100" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">1</text>
-                    <circle cx="110" cy="64" r="11" fill="#0369a1"></circle>
-                    <text x="110" y="68" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">2</text>
-                    <circle cx="182" cy="156" r="11" fill="#0369a1"></circle>
-                    <text x="182" y="160" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">3</text>
-                    <circle cx="243" cy="58" r="11" fill="#0369a1"></circle>
-                    <text x="243" y="62" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">4</text>
-                    <circle cx="204" cy="91" r="11" fill="#c2410c"></circle>
-                    <text x="204" y="95" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">5</text>
-
-                    <!-- Area Grafik -->
-                    <rect x="298" y="18" width="144" height="162" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"></rect>
-                    <text x="370" y="38" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="800" font-family="sans-serif">Grafik Real-Time</text>
-                    <line x1="318" y1="150" x2="424" y2="150" stroke="#334155" stroke-width="2"></line>
-                    <line x1="318" y1="62" x2="318" y2="150" stroke="#334155" stroke-width="2"></line>
-                    <polygon points="318,150 416,78 416,150" fill="#fed7aa" opacity="0.6"></polygon>
-                    <line x1="318" y1="150" x2="416" y2="78" stroke="#c2410c" stroke-width="3"></line>
-                    <circle cx="370" cy="120" r="11" fill="#c2410c"></circle>
-                    <text x="370" y="124" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">6</text>
-
-                    <!-- Area Kontrol Bawah -->
-                    <rect x="18" y="192" width="424" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"></rect>
-                    <rect x="30" y="205" width="76" height="26" rx="6" fill="#0369a1"></rect>
-                    <text x="68" y="222" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="sans-serif">Mode/Preset</text>
-                    <rect x="118" y="205" width="142" height="26" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
-                    <text x="189" y="222" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700" font-family="sans-serif">&minus; Slider x&#8320;, v&#8320;, a +</text>
-                    <rect x="272" y="205" width="78" height="26" rx="6" fill="#15803d"></rect>
-                    <text x="311" y="222" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="sans-serif">Play / Catat</text>
-                    <rect x="360" y="205" width="70" height="26" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.5"></rect>
-                    <text x="395" y="222" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800" font-family="sans-serif">Reset</text>
-                  </svg>
-                </div>
-              </div>
-
-              <div class="card card-compact">
-                <h3 class="card-title">Daftar Alat &amp; Tips Sentuh IFP</h3>
-                <ol class="tool-legend-list">
-                  <li><strong>Lintasan 0&ndash;100 m:</strong> atur posisi awal <em>x</em><sub>0</sub> (0&ndash;50 m) dengan menggeser atau mengetuk skala.</li>
-                  <li><strong>Objek Uji:</strong> pilih tampilan <em>Mobil Uji</em> atau <em>Troli Dinamika</em> (jalur ganda saat mode Banding).</li>
-                  <li><strong><em>Ticker Timer</em>:</strong> cetak titik setiap interval &Delta;<em>t</em> = 0,5 s atau 1,0 s.</li>
-                  <li><strong><em>Stopwatch</em> Digital:</strong> penunjuk waktu eksak 0,00&ndash;10,00 s.</li>
-                  <li><strong>Panah Vektor:</strong> panjang &amp; arah panah <strong><em>v</em></strong> (biru) dan <strong><em>a</em></strong> (oranye) berubah waktu nyata.</li>
-                  <li><strong>Grafik &amp; Arsir Luas:</strong> pilih <em>x&ndash;t</em>, <em>v&ndash;t</em>, atau <em>a&ndash;t</em>, lalu aktifkan arsir luas untuk melihat &Delta;<em>x</em>.</li>
-                </ol>
-                <div class="callout-box callout-blue callout-spaced">
-                  <strong>Ramah Layar Sentuh IFP:</strong> seluruh tombol berukuran besar, bebas ketergantungan <em>hover</em>, serta mendukung alternatif <strong>ketuk-pilih lalu ketuk-letakkan</strong> tanpa perlu <em>mouse</em>.
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROSEDUR HAL 2: 5 Langkah Percobaan Terarah -->
-          <article class="subpage" data-subpage="1" hidden>
-            <div class="subpage-body card card-compact">
-              <div class="section-head-row">
-                <h2 class="card-title">Prosedur Percobaan Terarah (5 Langkah)</h2>
-                <span class="badge badge-info">Catat tiap hasil ke LKPD</span>
-              </div>
-
-              <div class="steps-grid-5">
-                <div class="step-card">
-                  <span class="step-card-num">1</span>
-                  <h3 class="step-card-title">Uji GLB Murni</h3>
-                  <p class="step-card-text">Pilih mode <strong>GLB</strong> (<em>x</em><sub>0</sub> = 0 m, <em>v</em><sub>0</sub> = 8 m/s, <em>a</em> = 0). Amati jarak titik <em>ticker timer</em> seragam dan garis datar grafik <em>v&ndash;t</em>, lalu klik <strong>Catat ke LKPD</strong>.</p>
-                </div>
-                <div class="step-card">
-                  <span class="step-card-num">2</span>
-                  <h3 class="step-card-title">Uji GLBB Dipercepat</h3>
-                  <p class="step-card-text">Pilih mode <strong>GLBB</strong> (<em>x</em><sub>0</sub> = 0 m, <em>v</em><sub>0</sub> = 2 m/s, <em>a</em> = +2,0 m/s<sup>2</sup>). Aktifkan <strong>Arsir Luas <em>v&ndash;t</em></strong>, cocokkan nilainya dengan &Delta;<em>x</em>, lalu catat.</p>
-                </div>
-                <div class="step-card">
-                  <span class="step-card-num">3</span>
-                  <h3 class="step-card-title">Uji Pengereman</h3>
-                  <p class="step-card-text">Pilih preset <strong>Pengereman</strong> (<em>v</em><sub>0</sub> = 16 m/s, <em>a</em> = &minus;2,5 m/s<sup>2</sup>, opsi Berhenti aktif). Bandingkan hasil henti (6,4 s; 51,2 m) dengan rumus, lalu catat.</p>
-                </div>
-                <div class="step-card">
-                  <span class="step-card-num">4</span>
-                  <h3 class="step-card-title">Banding A vs B (Menyusul)</h3>
-                  <p class="step-card-text">Masuk mode <strong>Banding A vs B</strong>. Benda A (GLB di 16 m, <em>v</em> = 6 m/s) vs Benda B (GLBB di 0 m, <em>a</em> = +2,0 m/s<sup>2</sup>). Amati titik susul di <em>t</em> = 8,0 s (<em>x</em> = 64,0 m).</p>
-                </div>
-                <div class="step-card step-card-accent">
-                  <span class="step-card-num">5</span>
-                  <h3 class="step-card-title">LKPD &amp; Evaluasi</h3>
-                  <p class="step-card-text">Buka langkah <strong>4. LKPD</strong>, isi nama, jawab 3 pertanyaan analisis reflektif &amp; 5 soal penerapan, lalu klik <strong>Unduh LKPD (.doc)</strong> sebagai laporan Word.</p>
-                </div>
-              </div>
-
-              <div class="prosedur-cta-bar">
-                <span class="prosedur-cta-note">Semua catatan pengamatan tersimpan otomatis saat kamu berpindah antar tab atau halaman.</span>
-                <button type="button" class="btn btn-primary" data-go-step="simulasi">Langsung ke Simulasi &rarr;</button>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="subpage-nav">
-          <button type="button" class="btn btn-secondary" data-page-prev disabled>&larr; Halaman Sebelumnya</button>
-          <span class="page-indicator" data-page-indicator aria-live="polite">Halaman 1 dari 4</span>
-          <button type="button" class="btn btn-primary" data-page-next>Halaman Selanjutnya &rarr;</button>
-        </div>
-      </section>
-
-      <!-- ==================================================
-           LANGKAH 3: AKTIVITAS INTERAKTIF (DIISI DI TAHAP 3C)
-           ================================================== -->
-      <section class="screen" data-screen="simulasi" hidden aria-label="Area Simulasi Interaktif">
+      <section class="screen" data-screen="simulasi" hidden aria-label="Area Simulasi Interaktif GLB dan GLBB">
         <div class="sim-shell">
+
+          <!-- ZONA ATAS-TENGAH: LINTASAN & GRAFIK REAL-TIME -->
           <div class="sim-top-grid">
+
+            <!-- Panel Kiri: Lintasan 0-100 m & Ticker Timer -->
             <div class="card sim-track-panel">
-              <div class="panel-head">
-                <span class="panel-label">Zona Lintasan (0&ndash;100 m) &amp; Ticker Timer</span>
-                <span class="badge badge-info">Siap diisi Tahap 3C</span>
+              <div class="panel-head sim-head-compact">
+                <div class="panel-head-left">
+                  <span class="panel-label">Lintasan 0&ndash;100 m</span>
+                  <button type="button" id="btn-place-x0" class="chip-btn" aria-pressed="false" title="Ketuk tombol ini lalu ketuk skala 0-50 m">
+                    Atur <em>x</em><sub>0</sub>
+                  </button>
+                </div>
+                <div class="panel-head-right">
+                  <div class="seg-group" role="group" aria-label="Pilih objek uji">
+                    <button type="button" class="seg-btn is-active" data-vehicle="car" aria-pressed="true">Mobil</button>
+                    <button type="button" class="seg-btn" data-vehicle="trolley" aria-pressed="false">Troli</button>
+                  </div>
+                  <div class="seg-group" role="group" aria-label="Interval ticker timer">
+                    <button type="button" class="seg-btn" data-dt="0.5" aria-pressed="false">0,5 s</button>
+                    <button type="button" class="seg-btn is-active" data-dt="1" aria-pressed="true">1,0 s</button>
+                  </div>
+                  <div class="stopwatch-box" aria-live="off">
+                    <span class="sw-label">t</span>
+                    <span id="sim-time-display" class="sw-value">0,00 s</span>
+                  </div>
+                </div>
               </div>
-              <div class="sim-canvas-slot">
-                <p class="slot-desc">Kanvas gerak lurus, penanda posisi awal <em>x</em><sub>0</sub> (geser/ketuk), pita <em>ticker timer</em>, panah vektor, dan <em>stopwatch</em>.</p>
+
+              <div class="canvas-wrap" id="sim-track-wrap">
+                <canvas id="sim-track-canvas" class="sim-canvas" role="img" aria-label="Kanvas lintasan gerak lurus 0 sampai 100 meter dengan objek uji, pita ticker timer, dan panah vektor kecepatan serta percepatan"></canvas>
+                <div id="x0-place-banner" class="place-banner" hidden>
+                  Ketuk skala 0&ndash;50 m pada lintasan untuk meletakkan posisi awal <em>x</em><sub>0</sub> (ketuk lagi untuk batal)
+                </div>
+              </div>
+
+              <div class="sim-readout-strip">
+                <div id="sim-insight-bar" class="insight-pill" role="status" aria-live="polite">
+                  Siap dijalankan &mdash; geser atau ketuk <em>x</em><sub>0</sub>, atur variabel, lalu tekan Mulai.
+                </div>
+                <div id="sim-metrics-bar" class="metrics-bar">
+                  <!-- Diisi real-time oleh simulation.js -->
+                </div>
               </div>
             </div>
 
+            <!-- Panel Kanan: Plotter Grafik Real-Time -->
             <div class="card sim-chart-panel">
-              <div class="panel-head">
-                <span class="panel-label">Grafik Real-Time (x&ndash;t, v&ndash;t, a&ndash;t)</span>
+              <div class="panel-head sim-head-compact">
+                <div class="seg-group" role="group" aria-label="Pilih tampilan grafik">
+                  <button type="button" class="seg-btn" data-chart-mode="xt" aria-pressed="false"><em>x&ndash;t</em></button>
+                  <button type="button" class="seg-btn is-active" data-chart-mode="vt" aria-pressed="true"><em>v&ndash;t</em></button>
+                  <button type="button" class="seg-btn" data-chart-mode="at" aria-pressed="false"><em>a&ndash;t</em></button>
+                  <button type="button" class="seg-btn" data-chart-mode="dual" aria-pressed="false">Ganda</button>
+                </div>
+                <button type="button" id="btn-toggle-area" class="chip-btn is-active" aria-pressed="true">
+                  Arsir Luas
+                </button>
               </div>
-              <div class="sim-canvas-slot">
-                <p class="slot-desc">Plotter kurva gerak dan arsir luas daerah di bawah grafik <em>v&ndash;t</em>.</p>
+
+              <div class="canvas-wrap" id="sim-chart-wrap">
+                <canvas id="sim-chart-canvas" class="sim-canvas" role="img" aria-label="Grafik gerak lurus terhadap waktu secara langsung"></canvas>
+              </div>
+
+              <div id="sim-chart-footer" class="chart-footer-bar">
+                <!-- Diisi real-time oleh simulation.js -->
               </div>
             </div>
+
           </div>
 
+          <!-- ZONA BAWAH: KONTROL UTAMA (JANGKAUAN NYAMAN IFP) -->
           <div class="card sim-dock" aria-label="Zona kontrol simulasi">
-            <div class="dock-left">
-              <span class="badge badge-a">GLB</span>
-              <span class="badge badge-b">GLBB</span>
-              <span class="slot-desc-inline">Slider <em>x</em><sub>0</sub>, <em>v</em><sub>0</sub>, <em>a</em> + tombol &minus;/&plus; akan diaktifkan di Tahap 3C.</span>
-            </div>
-            <div class="dock-right">
-              <button type="button" class="btn btn-secondary" id="btn-test-reset-confirm">Uji Konfirmasi Reset</button>
-              <button type="button" class="btn btn-primary" data-go-step="lkpd">Lanjut ke LKPD &rarr;</button>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ==================================================
-           LANGKAH 4: LKPD & EVALUASI (DIISI DI TAHAP 3D)
-           ================================================== -->
-      <section class="screen" data-screen="lkpd" hidden aria-label="Lembar Kerja Peserta Didik dan Evaluasi">
-        <div class="subpage-container" data-page-scope="lkpd">
-          <article class="subpage" data-subpage="0">
-            <div class="subpage-body card">
-              <h2 class="card-title">Identitas &amp; Tabel Data Pengamatan</h2>
-              <p class="card-text">Wadah kolom nama murid/kelompok dan tabel pengamatan berpaginasi (5 baris per halaman) yang terhubung ke simulasi pada Tahap 3D.</p>
-            </div>
-          </article>
-          <article class="subpage" data-subpage="1" hidden>
-            <div class="subpage-body card">
-              <h2 class="card-title">Pertanyaan Analisis &amp; Reflektif</h2>
-              <p class="card-text">Wadah 3 soal uraian singkat mengenai pola <em>ticker timer</em>, pembacaan grafik <em>v&ndash;t</em>, dan jarak henti pengereman.</p>
-            </div>
-          </article>
-          <article class="subpage" data-subpage="2" hidden>
-            <div class="subpage-body card">
-              <h2 class="card-title">Evaluasi Penerapan (Soal 1&ndash;2)</h2>
-              <p class="card-text">Wadah pilihan ganda dengan umpan balik langsung dan pembahasan (dibangun pada Tahap 3D).</p>
-            </div>
-          </article>
-          <article class="subpage" data-subpage="3" hidden>
-            <div class="subpage-body card">
-              <h2 class="card-title">Evaluasi Penerapan (Soal 3&ndash;4)</h2>
-              <p class="card-text">Wadah pilihan ganda kasus luas kurva <em>v&ndash;t</em> dan dua benda saling menyusul.</p>
-            </div>
-          </article>
-          <article class="subpage" data-subpage="4" hidden>
-            <div class="subpage-body card">
-              <h2 class="card-title">Evaluasi Penerapan (Soal 5)</h2>
-              <p class="card-text">Wadah soal penalaran arah vektor kecepatan terhadap percepatan.</p>
-            </div>
-          </article>
-          <article class="subpage" data-subpage="5" hidden>
-            <div class="subpage-body card card-tinted">
-              <h2 class="card-title">Skor Akhir &amp; Unduh LKPD (.doc)</h2>
-              <p class="card-text">Ringkasan capaian evaluasi dan tombol ekspor dokumen Microsoft Word berformat <strong>.doc</strong> (offline, sanitasi XSS) akan diaktifkan di Tahap 3D.</p>
-            </div>
-          </article>
-        </div>
+            <!-- Baris 1: Mode, 4 Preset Skenario, & Tombol Aksi -->
+            <div class="dock-row dock-row-top">
+              <div class="dock-group">
+                <span class="dock-tag">Mode</span>
+                <div class="seg-group" role="group" aria-label="Mode simulasi">
+                  <button type="button" class="seg-btn is-active" data-sim-mode="glb" aria-pressed="true">GLB</button>
+                  <button type="button" class="seg-btn" data-sim-mode="glbb" aria-pressed="false">GLBB</button>
+                  <button type="button" class="seg-btn" data-sim-mode="compare" aria-pressed="false">A vs B</button>
+                </div>
+              </div>
 
-        <div class="subpage-nav">
-          <button type="button" class="btn btn-secondary" data-page-prev disabled>&larr; Halaman Sebelumnya</button>
-          <span class="page-indicator" data-page-indicator aria-live="polite">Halaman 1 dari 6</span>
-          <button type="button" class="btn btn-primary" data-page-next>Halaman Selanjutnya &rarr;</button>
-        </div>
-      </section>
+              <div class="dock-group">
+                <span class="dock-tag">Skenario</span>
+                <div class="seg-group preset-group" role="group" aria-label="Skenario percobaan cepat">
+                  <button type="button" class="seg-btn is-active" data-preset="glb">GLB</button>
+                  <button type="button" class="seg-btn" data-preset="accel">Dipercepat</button>
+                  <button type="button" class="seg-btn" data-preset="brake">Pengereman</button>
+                  <button type="button" class="seg-btn" data-preset="overtake">Menyusul</button>
+                </div>
+              </div>
 
-      <!-- ==================================================
-           LANGKAH 5: IDENTITAS KREATOR (KHUSUS DI HALAMAN AKHIR)
-           ================================================== -->
-      <section class="screen" data-screen="kreator" hidden aria-label="Identitas Kreator dan Kredit Aset">
-        <div class="subpage-body card-grid-2">
-          <div class="card card-creator">
-            <div class="creator-avatar" aria-hidden="true">
-              <svg viewBox="0 0 64 64" width="64" height="64" focusable="false">
-                <circle cx="32" cy="32" r="30" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"></circle>
-                <text x="32" y="40" text-anchor="middle" fill="#0c4a6e" font-size="26" font-weight="900" font-family="sans-serif">W</text>
-              </svg>
+              <div class="dock-group dock-actions">
+                <button type="button" id="btn-play-pause" class="btn btn-success-solid sim-action-btn">&#9654; Mulai</button>
+                <button type="button" id="btn-step-fwd" class="btn btn-secondary sim-action-btn">+0,5 s</button>
+                <button type="button" id="btn-record-lkpd" class="btn btn-primary sim-action-btn">Catat (<span id="record-count">0</span>)</button>
+                <button type="button" id="btn-sim-reset" class="btn btn-secondary sim-action-btn">Reset</button>
+              </div>
             </div>
-            <p class="eyebrow-tag">Identitas Kreator</p>
-            <h2 class="creator-name">Wahyudi</h2>
-            <p class="creator-org">UPT SMAN 1 Balongpanggang, Gresik, Jawa Timur</p>
-            <div class="creator-meta-list">
-              <span class="pill-tag pill-blue">Tipe: Laboratorium Maya</span>
-              <span class="pill-tag pill-slate">Sumber Belajar Ruang Murid</span>
+
+            <!-- Baris 2: Slider Variabel + Tombol -/+ & Opsi Kontekstual -->
+            <div class="dock-row dock-row-params">
+              <div class="param-cell">
+                <label class="param-label" for="slider-x0"><em>x</em><sub>0</sub></label>
+                <button type="button" class="btn-step-mini" data-param="x0" data-delta="-5" aria-label="Kurangi posisi awal 5 meter">&minus;</button>
+                <input type="range" id="slider-x0" class="sim-slider" min="0" max="50" step="1" value="0" aria-label="Slider posisi awal dalam meter">
+                <button type="button" class="btn-step-mini" data-param="x0" data-delta="5" aria-label="Tambah posisi awal 5 meter">+</button>
+                <span id="val-x0" class="param-val">0 m</span>
+              </div>
+
+              <div class="param-cell">
+                <label class="param-label" for="slider-v0"><em>v</em><sub>0</sub></label>
+                <button type="button" class="btn-step-mini" data-param="v0" data-delta="-1" aria-label="Kurangi kecepatan awal 1 meter per sekon">&minus;</button>
+                <input type="range" id="slider-v0" class="sim-slider" min="0" max="20" step="1" value="8" aria-label="Slider kecepatan awal dalam meter per sekon">
+                <button type="button" class="btn-step-mini" data-param="v0" data-delta="1" aria-label="Tambah kecepatan awal 1 meter per sekon">+</button>
+                <span id="val-v0" class="param-val">8 m/s</span>
+              </div>
+
+              <div class="param-cell" id="cell-param-a">
+                <label class="param-label" for="slider-a"><em>a</em></label>
+                <button type="button" class="btn-step-mini" data-param="a" data-delta="-0.5" aria-label="Kurangi percepatan 0,5 meter per sekon kuadrat">&minus;</button>
+                <input type="range" id="slider-a" class="sim-slider" min="-5" max="5" step="0.5" value="0" aria-label="Slider percepatan dalam meter per sekon kuadrat">
+                <button type="button" class="btn-step-mini" data-param="a" data-delta="0.5" aria-label="Tambah percepatan 0,5 meter per sekon kuadrat">+</button>
+                <span id="val-a" class="param-val">0,0 m/s<sup>2</sup></span>
+              </div>
+
+              <!-- Slot Opsi Kontekstual: Pilih Benda A/B (mode compare) & Perilaku saat v=0 -->
+              <div class="param-context" id="param-context">
+                <div id="edit-body-toggle" class="seg-group" role="group" aria-label="Pilih benda yang diatur" hidden>
+                  <button type="button" class="seg-btn seg-a is-active" data-edit-body="A" aria-pressed="true">Edit A</button>
+                  <button type="button" class="seg-btn seg-b" data-edit-body="B" aria-pressed="false">Edit B</button>
+                </div>
+                <div id="brake-mode-toggle" class="seg-group" role="group" aria-label="Perilaku saat kecepatan nol" hidden>
+                  <button type="button" class="seg-btn is-active" data-brake-mode="stop" aria-pressed="true">Berhenti</button>
+                  <button type="button" class="seg-btn" data-brake-mode="reverse" aria-pressed="false">Balik</button>
+                </div>
+                <span id="context-lock-hint" class="context-hint">Mode GLB: <em>a</em> dikunci 0</span>
+              </div>
             </div>
-            <div class="creator-actions">
-              <button type="button" class="btn btn-primary" data-go-step="cover">Kembali ke Laman Muka</button>
-            </div>
+
           </div>
 
-          <div class="card card-tinted card-compact">
-            <h3 class="card-title">Kredit Aset, Teknologi &amp; Rujukan</h3>
-            <ul class="credit-list">
-              <li><strong>Aset Visual:</strong> Seluruh ilustrasi vektor SVG dan grafik dinamis dirancang khusus secara luring, bebas hak cipta eksternal, dan tidak menggunakan gambar hasil AI.</li>
-              <li><strong>Aset Audio:</strong> Efek suara sintetis luring berbasis Web Audio API (tanpa berkas rekaman pihak ketiga) dilengkapi tombol Mute/Unmute.</li>
-              <li><strong>Standar Teknis:</strong> Single Page Application HTML/CSS/JS murni, rasio 16:9 adaptif IFP, bebas <em>scroll</em> dengan paginasi, serta ekspor LKPD berformat <strong>.doc</strong>.</li>
-              <li><strong>Rujukan Substansi:</strong> Buku teks resmi Fisika Kurikulum Merdeka (Kemendikdasmen) dan konsep kinematika gerak lurus mekanika klasik.</li>
-            </ul>
-            <p class="credit-footnote">Tidak memuat promosi komersial maupun tautan keluar yang memerlukan koneksi internet.</p>
-          </div>
         </div>
       </section>
-
-    </main>
-
-    <!-- FOOTER PERSISTEN -->
-    <footer class="stage-footer">
-      <button type="button" id="btn-prev-step" class="btn btn-secondary footer-nav-btn" disabled>&larr; Langkah Sebelumnya</button>
-      <div class="footer-meta">
-        <span id="status-toast" class="status-toast" role="status" aria-live="polite">Siap digunakan</span>
-      </div>
-      <button type="button" id="btn-next-step" class="btn btn-primary footer-nav-btn">Langkah Selanjutnya &rarr;</button>
-    </footer>
-
-    <!-- DIALOG KONFIRMASI INLINE (PENGGANTI confirm/alert) -->
-    <div id="inline-dialog" class="inline-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
-      <div class="inline-dialog-card">
-        <h2 id="dialog-title" class="dialog-title">Konfirmasi</h2>
-        <p id="dialog-message" class="dialog-message"></p>
-        <div class="dialog-actions">
-          <button type="button" id="dialog-btn-cancel" class="btn btn-secondary">Batal</button>
-          <button type="button" id="dialog-btn-confirm" class="btn btn-danger">Ya, Lanjutkan</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <script src="./js/app.js"></script>
-</body>
-</html>
