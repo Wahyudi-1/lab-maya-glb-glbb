@@ -1,5 +1,5 @@
 /* ==========================================================
-   Design System & Layout 16:9 Fluid Tanpa Scroll (IFP Ready)
+   Design System & Panggung Terkunci 16:9 (1280x720, IFP Ready)
    Lab Maya Gerak Lurus (GLB & GLBB) — 100% Offline
    Kompatibel: Chrome 64+, Edge 79+, Firefox 67+, Opera 51+, Safari 12+
    ========================================================== */
@@ -34,7 +34,7 @@
   --radius-sm: 0.45em;
   --radius-md: 0.68em;
   --radius-lg: 0.9em;
-  --touch-min: 48px; /* Nyaman untuk jari & stylus pada panel IFP */
+  --touch-min: 48px; /* Skala proporsional bersama panggung 1280x720 */
 }
 
 /* ---------------- Reset Dasar & Pencegahan Scroll ---------------- */
@@ -50,8 +50,15 @@
   display: none !important;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 html,
 body {
+  position: relative;
   margin: 0;
   padding: 0;
   width: 100%;
@@ -67,10 +74,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Jangan pakai flex pada body agar panggung 1280x720 tidak ikut menyusut */
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 }
 
 button,
@@ -91,31 +97,29 @@ code {
   font-weight: 700;
 }
 
-/* ---------------- Panggung Utama 16:9 Fluid ---------------- */
-/* Dimensi & font-size dasar diskalakan presisi oleh fitStage16x9() */
+/* ---------------- Panggung Logis Terkunci 16:9 (1280x720) ---------------- */
+/* Diskalakan seragam via transform: translate(-50%, -50%) scale(...) di app.js */
 
 .lab-stage {
-  position: relative;
-  width: 100vw;
-  height: 56.25vw; /* 9 / 16 */
-  max-height: 100vh;
-  max-width: 177.78vh; /* 16 / 9 */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1280px;
+  height: 720px;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   background-color: var(--bg-stage);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   font-size: 16px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
-}
-
-.lab-stage.is-compact-portrait {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  border-radius: 0;
-  box-shadow: none;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+  -webkit-transform-origin: center center;
+  transform-origin: center center;
+  -webkit-transform: translate(-50%, -50%) scale(1);
+  transform: translate(-50%, -50%) scale(1);
 }
 
 /* ---------------- Header ---------------- */
@@ -124,7 +128,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.38em 0.95em;
+  padding: 0.32em 0.9em;
   background-color: var(--bg-card);
   border-bottom: 2px solid var(--border);
   min-width: 0;
@@ -204,7 +208,7 @@ code {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  padding: 0.62em 0.95em;
+  padding: 0.5em 0.9em;
   display: flex;
   flex-direction: column;
 }
@@ -248,8 +252,8 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.46em;
-  margin-top: 0.42em;
+  padding-top: 0.38em;
+  margin-top: 0.32em;
   border-top: 1.5px solid var(--border);
 }
 
@@ -267,7 +271,7 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.36em 0.95em;
+  padding: 0.3em 0.9em;
   background-color: var(--bg-card);
   border-top: 2px solid var(--border);
   min-width: 0;
@@ -747,7 +751,6 @@ textarea:focus-visible,
   min-width: 0;
   min-height: 0;
   display: block;
-  object-fit: contain;
   background-color: #f8fafc;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
@@ -971,7 +974,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ==========================================================
-   LANGKAH 4 (TAHAP 3D): LKPD Interaktif, Evaluasi 5 Soal & .doc
+   LANGKAH 4: LKPD Interaktif, Evaluasi 5 Soal & Ekspor .doc
    ========================================================== */
 
 .lkpd-page-card {
@@ -979,6 +982,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  padding: 0.56em 0.8em;
 }
 
 .lkpd-head-row {
@@ -986,7 +990,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.42em;
+  margin-bottom: 0.35em;
   min-width: 0;
 }
 
@@ -1018,7 +1022,7 @@ input[type="range"]::-moz-range-thumb {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   grid-gap: 0.7em;
   gap: 0.7em;
-  margin-bottom: 0.42em;
+  margin-bottom: 0.35em;
 }
 
 .field-group {
@@ -1072,7 +1076,7 @@ input[type="range"]::-moz-range-thumb {
 .lkpd-table td {
   border-bottom: 1px solid var(--border);
   border-right: 1px solid #e2e8f0;
-  padding: 0.24em 0.4em;
+  padding: 0.12em 0.35em;
   text-align: center;
   vertical-align: middle;
   overflow: hidden;
@@ -1148,7 +1152,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 0.42em;
+  margin-top: 0.35em;
 }
 
 .obs-summary-text {
@@ -1671,13 +1675,20 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ==========================================================
-   RESPONSIF LAYAR KECIL & PONSEL POTRET (Zero-Scroll Tetap Terjaga)
+   OPSIONAL: Mode Ponsel Potret
+   Hanya aktif jika ALLOW_PORTRAIT_UNLOCK = true di js/app.js
    ========================================================== */
 
-@media (max-width: 720px) {
-  :root {
-    --touch-min: 44px;
-  }
+.lab-stage.is-compact-portrait {
+  --touch-min: 44px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-transform: none;
+  transform: none;
 }
 
 .lab-stage.is-compact-portrait .stage-header {
@@ -1735,7 +1746,6 @@ input[type="range"]::-moz-range-thumb {
   display: none;
 }
 
-/* Cover Potret */
 .lab-stage.is-compact-portrait .cover-layout {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
@@ -1759,7 +1769,6 @@ input[type="range"]::-moz-range-thumb {
   padding: 0.4em 0.85em;
 }
 
-/* Grid 2 Kolom -> 1 Kolom pada Potret */
 .lab-stage.is-compact-portrait .card-grid-2 {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
@@ -1779,7 +1788,6 @@ input[type="range"]::-moz-range-thumb {
   line-height: 1.32;
 }
 
-/* Simulasi Potret */
 .lab-stage.is-compact-portrait .sim-presets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1877,7 +1885,6 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.66em;
 }
 
-/* LKPD & Evaluasi Potret (Tahap 3D + Tambalan Sentuh Tahap 3E) */
 .lab-stage.is-compact-portrait .lkpd-identity-grid {
   grid-template-columns: minmax(0, 1fr);
   grid-gap: 0.25em;
