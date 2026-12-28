@@ -1,152 +1,736 @@
-<!-- ==================================================
-           LANGKAH 3: AKTIVITAS INTERAKTIF (SIMULASI GLB & GLBB)
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Gerak Lurus Beraturan dan Berubah Beraturan — Lab Maya</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="lab-stage" class="lab-stage" role="application" aria-label="Laboratorium Maya Gerak Lurus Beraturan dan Berubah Beraturan">
+
+    <!-- ==================================================
+         HEADER: Judul, Indikator Langkah & Kontrol Utilitas
+         ================================================== -->
+    <header class="stage-header">
+      <div class="header-brand">
+        <span class="header-badge" aria-hidden="true">LAB MAYA</span>
+        <span class="header-title">Gerak Lurus: GLB &amp; GLBB</span>
+      </div>
+
+      <div class="header-progress">
+        <span id="progress-label" class="progress-label" aria-live="polite">Langkah 1 dari 5: Laman Muka</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-toggle-audio" class="btn btn-secondary btn-compact" aria-pressed="false" aria-label="Matikan atau nyalakan efek suara">
+          <span id="audio-icon-label">Suara: Aktif</span>
+        </button>
+        <button type="button" id="btn-fullscreen" class="btn btn-secondary btn-compact" hidden aria-label="Masuk atau keluar layar penuh">
+          Layar Penuh
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================================================
+         BODY: Single Page Application (5 Layar Utama)
+         ================================================== -->
+    <main class="stage-body">
+
+      <!-- ==================================================
+           LANGKAH 1: LAMAN MUKA (COVER BERSIH TANPA KREATOR)
            ================================================== -->
-      <section class="screen" data-screen="simulasi" hidden aria-label="Area Simulasi Interaktif GLB dan GLBB">
-        <div class="sim-shell">
+      <section class="screen" data-screen="cover" aria-label="Laman Muka">
+        <div class="cover-layout">
+          <div class="cover-content">
+            <span class="badge badge-info">Simulasi Praktikum Interaktif</span>
+            <h1 class="cover-title">Gerak Lurus Beraturan &amp; Berubah Beraturan</h1>
+            <p class="cover-subtitle">
+              Amati perubahan posisi, kecepatan, percepatan, pola titik <em>ticker timer</em>, dan grafik gerak secara langsung. Atur variabelmu sendiri, catat hasil pengamatan ke tabel LKPD, uji pemahaman dengan 5 soal evaluasi, lalu unduh laporan berformat dokumen Word (<strong>.doc</strong>).
+            </p>
 
-          <!-- ZONA ATAS-TENGAH: LINTASAN & GRAFIK REAL-TIME -->
-          <div class="sim-top-grid">
+            <ul class="cover-highlights">
+              <li>Interaksi dua arah &amp; perbandingan skenario GLB/GLBB</li>
+              <li>Grafik <em>x&ndash;t</em> &amp; <em>v&ndash;t</em> otomatis secara real-time</li>
+              <li>LKPD interaktif, 5 soal berskor &amp; ekspor <strong>.doc</strong> luring</li>
+            </ul>
 
-            <!-- Panel Kiri: Lintasan 0-100 m & Ticker Timer -->
-            <div class="card sim-track-panel">
-              <div class="panel-head sim-head-compact">
-                <div class="panel-head-left">
-                  <span class="panel-label">Lintasan 0&ndash;100 m</span>
-                  <button type="button" id="btn-place-x0" class="chip-btn" aria-pressed="false" title="Ketuk tombol ini lalu ketuk skala 0-50 m">
-                    Atur <em>x</em><sub>0</sub>
-                  </button>
-                </div>
-                <div class="panel-head-right">
-                  <div class="seg-group" role="group" aria-label="Pilih objek uji">
-                    <button type="button" class="seg-btn is-active" data-vehicle="car" aria-pressed="true">Mobil</button>
-                    <button type="button" class="seg-btn" data-vehicle="trolley" aria-pressed="false">Troli</button>
-                  </div>
-                  <div class="seg-group" role="group" aria-label="Interval ticker timer">
-                    <button type="button" class="seg-btn" data-dt="0.5" aria-pressed="false">0,5 s</button>
-                    <button type="button" class="seg-btn is-active" data-dt="1" aria-pressed="true">1,0 s</button>
-                  </div>
-                  <div class="stopwatch-box" aria-live="off">
-                    <span class="sw-label">t</span>
-                    <span id="sim-time-display" class="sw-value">0,00 s</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="canvas-wrap" id="sim-track-wrap">
-                <canvas id="sim-track-canvas" class="sim-canvas" role="img" aria-label="Kanvas lintasan gerak lurus 0 sampai 100 meter dengan objek uji, pita ticker timer, dan panah vektor kecepatan serta percepatan"></canvas>
-                <div id="x0-place-banner" class="place-banner" hidden>
-                  Ketuk skala 0&ndash;50 m pada lintasan untuk meletakkan posisi awal <em>x</em><sub>0</sub> (ketuk lagi untuk batal)
-                </div>
-              </div>
-
-              <div class="sim-readout-strip">
-                <div id="sim-insight-bar" class="insight-pill" role="status" aria-live="polite">
-                  Siap dijalankan &mdash; geser atau ketuk <em>x</em><sub>0</sub>, atur variabel, lalu tekan Mulai.
-                </div>
-                <div id="sim-metrics-bar" class="metrics-bar">
-                  <!-- Diisi real-time oleh simulation.js -->
-                </div>
-              </div>
+            <div class="cover-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-go-step="simulasi">Mulai Eksperimen &rarr;</button>
+              <button type="button" class="btn btn-secondary btn-lg" data-go-step="panduan">Panduan &amp; Teori</button>
             </div>
-
-            <!-- Panel Kanan: Plotter Grafik Real-Time -->
-            <div class="card sim-chart-panel">
-              <div class="panel-head sim-head-compact">
-                <div class="seg-group" role="group" aria-label="Pilih tampilan grafik">
-                  <button type="button" class="seg-btn" data-chart-mode="xt" aria-pressed="false"><em>x&ndash;t</em></button>
-                  <button type="button" class="seg-btn is-active" data-chart-mode="vt" aria-pressed="true"><em>v&ndash;t</em></button>
-                  <button type="button" class="seg-btn" data-chart-mode="at" aria-pressed="false"><em>a&ndash;t</em></button>
-                  <button type="button" class="seg-btn" data-chart-mode="dual" aria-pressed="false">Ganda</button>
-                </div>
-                <button type="button" id="btn-toggle-area" class="chip-btn is-active" aria-pressed="true">
-                  Arsir Luas
-                </button>
-              </div>
-
-              <div class="canvas-wrap" id="sim-chart-wrap">
-                <canvas id="sim-chart-canvas" class="sim-canvas" role="img" aria-label="Grafik gerak lurus terhadap waktu secara langsung"></canvas>
-              </div>
-
-              <div id="sim-chart-footer" class="chart-footer-bar">
-                <!-- Diisi real-time oleh simulation.js -->
-              </div>
-            </div>
-
           </div>
 
-          <!-- ZONA BAWAH: KONTROL UTAMA (JANGKAUAN NYAMAN IFP) -->
-          <div class="card sim-dock" aria-label="Zona kontrol simulasi">
+          <div class="cover-visual card card-compact">
+            <svg class="diagram-svg" viewBox="0 0 480 280" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilustrasi mobil uji pada lintasan lurus dengan jejak titik makin renggang dan kartu grafik kecepatan terhadap waktu">
+              <defs>
+                <linearGradient id="coverBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f0f9ff"></stop>
+                  <stop offset="100%" stop-color="#e0f2fe"></stop>
+                </linearGradient>
+                <marker id="arrCoverAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#334155"></path>
+                </marker>
+                <marker id="arrCoverV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 1 L10 5 L0 9 z" fill="#c2410c"></path>
+                </marker>
+              </defs>
 
-            <!-- Baris 1: Mode, 4 Preset Skenario, & Tombol Aksi -->
-            <div class="dock-row dock-row-top">
-              <div class="dock-group">
-                <span class="dock-tag">Mode</span>
-                <div class="seg-group" role="group" aria-label="Mode simulasi">
-                  <button type="button" class="seg-btn is-active" data-sim-mode="glb" aria-pressed="true">GLB</button>
-                  <button type="button" class="seg-btn" data-sim-mode="glbb" aria-pressed="false">GLBB</button>
-                  <button type="button" class="seg-btn" data-sim-mode="compare" aria-pressed="false">A vs B</button>
-                </div>
-              </div>
+              <rect x="0" y="0" width="480" height="280" rx="14" fill="url(#coverBg)"></rect>
 
-              <div class="dock-group">
-                <span class="dock-tag">Skenario</span>
-                <div class="seg-group preset-group" role="group" aria-label="Skenario percobaan cepat">
-                  <button type="button" class="seg-btn is-active" data-preset="glb">GLB</button>
-                  <button type="button" class="seg-btn" data-preset="accel">Dipercepat</button>
-                  <button type="button" class="seg-btn" data-preset="brake">Pengereman</button>
-                  <button type="button" class="seg-btn" data-preset="overtake">Menyusul</button>
-                </div>
-              </div>
+              <!-- Kisi latar tipis -->
+              <g stroke="#bae6fd" stroke-width="1" opacity="0.7">
+                <line x1="60" y1="0" x2="60" y2="280"></line>
+                <line x1="120" y1="0" x2="120" y2="280"></line>
+                <line x1="180" y1="0" x2="180" y2="280"></line>
+                <line x1="240" y1="0" x2="240" y2="280"></line>
+                <line x1="300" y1="0" x2="300" y2="280"></line>
+                <line x1="360" y1="0" x2="360" y2="280"></line>
+                <line x1="420" y1="0" x2="420" y2="280"></line>
+                <line x1="0" y1="60" x2="480" y2="60"></line>
+                <line x1="0" y1="120" x2="480" y2="120"></line>
+                <line x1="0" y1="180" x2="480" y2="180"></line>
+                <line x1="0" y1="240" x2="480" y2="240"></line>
+              </g>
 
-              <div class="dock-group dock-actions">
-                <button type="button" id="btn-play-pause" class="btn btn-success-solid sim-action-btn">&#9654; Mulai</button>
-                <button type="button" id="btn-step-fwd" class="btn btn-secondary sim-action-btn">+0,5 s</button>
-                <button type="button" id="btn-record-lkpd" class="btn btn-primary sim-action-btn">Catat (<span id="record-count">0</span>)</button>
-                <button type="button" id="btn-sim-reset" class="btn btn-secondary sim-action-btn">Reset</button>
-              </div>
-            </div>
+              <!-- Kartu Grafik v-t -->
+              <rect x="236" y="20" width="222" height="136" rx="12" fill="#ffffff" stroke="#7dd3fc" stroke-width="2"></rect>
+              <polygon points="274,126 350,62 350,126" fill="#fed7aa" opacity="0.65"></polygon>
+              <rect x="350" y="62" width="84" height="64" fill="#bae6fd" opacity="0.65"></rect>
+              <line x1="274" y1="126" x2="442" y2="126" stroke="#334155" stroke-width="2.2" marker-end="url(#arrCoverAxis)"></line>
+              <line x1="274" y1="126" x2="274" y2="38" stroke="#334155" stroke-width="2.2" marker-end="url(#arrCoverAxis)"></line>
+              <line x1="274" y1="126" x2="350" y2="62" stroke="#c2410c" stroke-width="4" stroke-linecap="round"></line>
+              <line x1="350" y1="62" x2="434" y2="62" stroke="#0284c7" stroke-width="4" stroke-linecap="round"></line>
+              <text x="262" y="45" text-anchor="end" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">v</text>
+              <text x="448" y="139" text-anchor="end" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">t</text>
+              <text x="312" y="80" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="800" font-family="sans-serif">GLBB</text>
+              <text x="392" y="53" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800" font-family="sans-serif">GLB</text>
 
-            <!-- Baris 2: Slider Variabel + Tombol -/+ & Opsi Kontekstual -->
-            <div class="dock-row dock-row-params">
-              <div class="param-cell">
-                <label class="param-label" for="slider-x0"><em>x</em><sub>0</sub></label>
-                <button type="button" class="btn-step-mini" data-param="x0" data-delta="-5" aria-label="Kurangi posisi awal 5 meter">&minus;</button>
-                <input type="range" id="slider-x0" class="sim-slider" min="0" max="50" step="1" value="0" aria-label="Slider posisi awal dalam meter">
-                <button type="button" class="btn-step-mini" data-param="x0" data-delta="5" aria-label="Tambah posisi awal 5 meter">+</button>
-                <span id="val-x0" class="param-val">0 m</span>
-              </div>
+              <!-- Keterangan konsep di kiri atas -->
+              <rect x="24" y="26" width="186" height="58" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="1.8"></rect>
+              <text x="40" y="50" fill="#0369a1" font-size="13" font-weight="800" font-family="sans-serif">v&#8348; = v&#8320; + a&middot;t</text>
+              <text x="40" y="71" fill="#475569" font-size="11.5" font-weight="700" font-family="sans-serif">x = x&#8320; + v&#8320;&middot;t + &frac12;a&middot;t&sup2;</text>
 
-              <div class="param-cell">
-                <label class="param-label" for="slider-v0"><em>v</em><sub>0</sub></label>
-                <button type="button" class="btn-step-mini" data-param="v0" data-delta="-1" aria-label="Kurangi kecepatan awal 1 meter per sekon">&minus;</button>
-                <input type="range" id="slider-v0" class="sim-slider" min="0" max="20" step="1" value="8" aria-label="Slider kecepatan awal dalam meter per sekon">
-                <button type="button" class="btn-step-mini" data-param="v0" data-delta="1" aria-label="Tambah kecepatan awal 1 meter per sekon">+</button>
-                <span id="val-v0" class="param-val">8 m/s</span>
-              </div>
+              <!-- Pita jejak titik (t = 0 kiri -> makin cepat kanan) -->
+              <rect x="24" y="188" width="212" height="30" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="2"></rect>
+              <circle cx="38" cy="203" r="4.5" fill="#c2410c"></circle>
+              <circle cx="52" cy="203" r="4.5" fill="#c2410c"></circle>
+              <circle cx="72" cy="203" r="4.5" fill="#c2410c"></circle>
+              <circle cx="99" cy="203" r="4.5" fill="#c2410c"></circle>
+              <circle cx="134" cy="203" r="4.5" fill="#c2410c"></circle>
+              <circle cx="177" cy="203" r="4.5" fill="#c2410c"></circle>
+              <circle cx="223" cy="203" r="4.5" fill="#c2410c"></circle>
+              <text x="24" y="179" fill="#9a3412" font-size="11" font-weight="800" font-family="sans-serif">Jejak titik makin renggang (dipercepat)</text>
 
-              <div class="param-cell" id="cell-param-a">
-                <label class="param-label" for="slider-a"><em>a</em></label>
-                <button type="button" class="btn-step-mini" data-param="a" data-delta="-0.5" aria-label="Kurangi percepatan 0,5 meter per sekon kuadrat">&minus;</button>
-                <input type="range" id="slider-a" class="sim-slider" min="-5" max="5" step="0.5" value="0" aria-label="Slider percepatan dalam meter per sekon kuadrat">
-                <button type="button" class="btn-step-mini" data-param="a" data-delta="0.5" aria-label="Tambah percepatan 0,5 meter per sekon kuadrat">+</button>
-                <span id="val-a" class="param-val">0,0 m/s<sup>2</sup></span>
-              </div>
+              <!-- Troli / Mobil Uji -->
+              <rect x="252" y="180" width="96" height="38" rx="10" fill="#0284c7"></rect>
+              <path d="M272 180 L286 158 L328 158 L342 180 Z" fill="#0369a1"></path>
+              <rect x="288" y="164" width="18" height="13" rx="2" fill="#e0f2fe"></rect>
+              <rect x="311" y="164" width="18" height="13" rx="2" fill="#e0f2fe"></rect>
+              <circle cx="274" cy="221" r="12" fill="#0f172a"></circle>
+              <circle cx="274" cy="221" r="5" fill="#cbd5e1"></circle>
+              <circle cx="326" cy="221" r="12" fill="#0f172a"></circle>
+              <circle cx="326" cy="221" r="5" fill="#cbd5e1"></circle>
 
-              <!-- Slot Opsi Kontekstual: Pilih Benda A/B (mode compare) & Perilaku saat v=0 -->
-              <div class="param-context" id="param-context">
-                <div id="edit-body-toggle" class="seg-group" role="group" aria-label="Pilih benda yang diatur" hidden>
-                  <button type="button" class="seg-btn seg-a is-active" data-edit-body="A" aria-pressed="true">Edit A</button>
-                  <button type="button" class="seg-btn seg-b" data-edit-body="B" aria-pressed="false">Edit B</button>
-                </div>
-                <div id="brake-mode-toggle" class="seg-group" role="group" aria-label="Perilaku saat kecepatan nol" hidden>
-                  <button type="button" class="seg-btn is-active" data-brake-mode="stop" aria-pressed="true">Berhenti</button>
-                  <button type="button" class="seg-btn" data-brake-mode="reverse" aria-pressed="false">Balik</button>
-                </div>
-                <span id="context-lock-hint" class="context-hint">Mode GLB: <em>a</em> dikunci 0</span>
-              </div>
-            </div>
+              <!-- Vektor kecepatan -->
+              <line x1="356" y1="196" x2="432" y2="196" stroke="#c2410c" stroke-width="4.5" marker-end="url(#arrCoverV)"></line>
+              <text x="392" y="185" text-anchor="middle" fill="#c2410c" font-size="12" font-weight="800" font-family="sans-serif">v &amp; a</text>
 
+              <!-- Lintasan & skala meter -->
+              <line x1="20" y1="234" x2="460" y2="234" stroke="#334155" stroke-width="5" stroke-linecap="round"></line>
+              <g stroke="#475569" stroke-width="2.5">
+                <line x1="40" y1="234" x2="40" y2="246"></line>
+                <line x1="120" y1="234" x2="120" y2="246"></line>
+                <line x1="200" y1="234" x2="200" y2="246"></line>
+                <line x1="280" y1="234" x2="280" y2="246"></line>
+                <line x1="360" y1="234" x2="360" y2="246"></line>
+                <line x1="440" y1="234" x2="440" y2="246"></line>
+              </g>
+              <g fill="#475569" font-size="10.5" font-weight="700" font-family="sans-serif" text-anchor="middle">
+                <text x="40" y="261">0 m</text>
+                <text x="120" y="261">20 m</text>
+                <text x="200" y="261">40 m</text>
+                <text x="280" y="261">60 m</text>
+                <text x="360" y="261">80 m</text>
+                <text x="440" y="261">100 m</text>
+              </g>
+            </svg>
           </div>
-
         </div>
       </section>
+
+      <!-- ==================================================
+           LANGKAH 2: PANDUAN & TEORI (4 SUB-HALAMAN)
+           ================================================== -->
+      <section class="screen" data-screen="panduan" hidden aria-label="Panduan dan Teori">
+        <div class="subpage-container" data-page-scope="panduan">
+
+          <!-- HAL 1: Teori — Pola Ticker Timer GLB vs GLBB -->
+          <article class="subpage" data-subpage="0">
+            <div class="subpage-body card-grid-2">
+              <div class="card card-compact">
+                <span class="badge badge-info">Teori 1 / 2</span>
+                <h2 class="card-title">Mengenal GLB dan GLBB</h2>
+                <p class="card-text">
+                  <strong>Gerak Lurus Beraturan (GLB)</strong> terjadi saat benda bergerak pada lintasan lurus dengan <strong>kecepatan tetap</strong> sehingga percepatannya nol (<em>a</em> = 0). Perpindahan benda sama besar pada setiap selang waktu yang sama.
+                </p>
+                <p class="card-text">
+                  <strong>Gerak Lurus Berubah Beraturan (GLBB)</strong> terjadi saat benda bergerak lurus dengan <strong>percepatan tetap</strong> (<em>a</em> &ne; 0). Jika <em>a</em> searah <em>v</em>, benda <strong>dipercepat</strong>; jika berlawanan arah, benda <strong>diperlambat</strong>.
+                </p>
+                <div class="callout-box callout-blue callout-spaced">
+                  Tanda negatif (&minus;) pada percepatan berarti arahnya ke kiri, <strong>bukan</strong> selalu pengereman. Bila benda sudah bergerak ke kiri (<em>v</em> &lt; 0) dan <em>a</em> &lt; 0, lajunya justru bertambah.
+                </div>
+              </div>
+
+              <div class="card card-tinted card-compact">
+                <h3 class="card-title">Pola Titik <em>Ticker Timer</em> (<em>t</em> = 0 di kiri)</h3>
+                <div class="svg-frame">
+                  <svg class="diagram-svg" viewBox="0 0 324 196" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Perbandingan pola titik ticker timer untuk GLB seragam, GLBB dipercepat makin renggang, dan GLBB diperlambat makin rapat dari kiri ke kanan">
+                    <!-- GLB -->
+                    <text x="12" y="18" fill="#0369a1" font-size="11.5" font-weight="800" font-family="sans-serif">1. GLB (a = 0) &mdash; jarak antar titik sama</text>
+                    <rect x="12" y="25" width="300" height="32" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.8"></rect>
+                    <circle cx="30" cy="41" r="4.8" fill="#0284c7"></circle>
+                    <circle cx="74" cy="41" r="4.8" fill="#0284c7"></circle>
+                    <circle cx="118" cy="41" r="4.8" fill="#0284c7"></circle>
+                    <circle cx="162" cy="41" r="4.8" fill="#0284c7"></circle>
+                    <circle cx="206" cy="41" r="4.8" fill="#0284c7"></circle>
+                    <circle cx="250" cy="41" r="4.8" fill="#0284c7"></circle>
+                    <circle cx="294" cy="41" r="4.8" fill="#0284c7"></circle>
+
+                    <!-- GLBB Dipercepat -->
+                    <text x="12" y="80" fill="#15803d" font-size="11.5" font-weight="800" font-family="sans-serif">2. GLBB Dipercepat &mdash; jarak makin renggang</text>
+                    <rect x="12" y="87" width="300" height="32" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"></rect>
+                    <circle cx="30" cy="103" r="4.8" fill="#15803d"></circle>
+                    <circle cx="44" cy="103" r="4.8" fill="#15803d"></circle>
+                    <circle cx="70" cy="103" r="4.8" fill="#15803d"></circle>
+                    <circle cx="108" cy="103" r="4.8" fill="#15803d"></circle>
+                    <circle cx="158" cy="103" r="4.8" fill="#15803d"></circle>
+                    <circle cx="220" cy="103" r="4.8" fill="#15803d"></circle>
+                    <circle cx="294" cy="103" r="4.8" fill="#15803d"></circle>
+
+                    <!-- GLBB Diperlambat -->
+                    <text x="12" y="142" fill="#c2410c" font-size="11.5" font-weight="800" font-family="sans-serif">3. GLBB Diperlambat &mdash; jarak makin rapat</text>
+                    <rect x="12" y="149" width="300" height="32" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"></rect>
+                    <circle cx="30" cy="165" r="4.8" fill="#c2410c"></circle>
+                    <circle cx="104" cy="165" r="4.8" fill="#c2410c"></circle>
+                    <circle cx="166" cy="165" r="4.8" fill="#c2410c"></circle>
+                    <circle cx="216" cy="165" r="4.8" fill="#c2410c"></circle>
+                    <circle cx="254" cy="165" r="4.8" fill="#c2410c"></circle>
+                    <circle cx="280" cy="165" r="4.8" fill="#c2410c"></circle>
+                    <circle cx="294" cy="165" r="4.8" fill="#c2410c"></circle>
+
+                    <text x="162" y="193" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700" font-family="sans-serif">Arah gerak ke kanan &rarr; (selang waktu antar titik selalu sama)</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HAL 2: Teori — Persamaan & Grafik v-t -->
+          <article class="subpage" data-subpage="1" hidden>
+            <div class="subpage-body card-grid-2">
+              <div class="card card-compact">
+                <span class="badge badge-info">Teori 2 / 2</span>
+                <h2 class="card-title">Persamaan Utama Kinematika</h2>
+                <ul class="formula-list">
+                  <li><strong>GLB (<em>a</em> = 0):</strong> <code>x = x&#8320; + v &middot; t</code></li>
+                  <li><strong>Kecepatan GLBB:</strong> <code>v&#8348; = v&#8320; + a &middot; t</code></li>
+                  <li><strong>Posisi GLBB:</strong> <code>x = x&#8320; + v&#8320; &middot; t + &frac12;a &middot; t&sup2;</code></li>
+                  <li><strong>Tanpa waktu (<em>t</em>):</strong> <code>v&#8348;&sup2; = v&#8320;&sup2; + 2a &middot; &Delta;x</code></li>
+                  <li><strong>Jarak henti (<em>v</em>&#8348; = 0):</strong> <code>s&#8341;&#8337;&#8345;&#8348;&#7522; = &minus;v&#8320;&sup2; / (2a)</code></li>
+                </ul>
+                <p class="card-text">
+                  Pada <strong>grafik <em>v&ndash;t</em></strong>, kemiringan garis menunjukkan <strong>percepatan (<em>a</em>)</strong>, sedangkan <strong>luas daerah di bawah kurva</strong> menunjukkan besar <strong>perpindahan (&Delta;<em>x</em>)</strong>.
+                </p>
+              </div>
+
+              <div class="card card-tinted card-compact">
+                <h3 class="card-title">Contoh Membaca Grafik <em>v&ndash;t</em></h3>
+                <div class="svg-frame">
+                  <svg class="diagram-svg" viewBox="0 0 320 155" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Contoh grafik v terhadap t naik dari 0 ke 10 m/s dalam 5 sekon lalu konstan sampai 8 sekon dengan luas L1 25 m dan L2 30 m">
+                    <defs>
+                      <marker id="arrGuideGraph" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M0 1 L10 5 L0 9 z" fill="#334155"></path>
+                      </marker>
+                    </defs>
+                    <polygon points="46,118 186,38 186,118" fill="#bae6fd" opacity="0.72"></polygon>
+                    <rect x="186" y="38" width="84" height="80" fill="#fed7aa" opacity="0.72"></rect>
+                    <line x1="46" y1="38" x2="186" y2="38" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"></line>
+                    <line x1="186" y1="38" x2="186" y2="118" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+                    <line x1="46" y1="118" x2="296" y2="118" stroke="#334155" stroke-width="2" marker-end="url(#arrGuideGraph)"></line>
+                    <line x1="46" y1="118" x2="46" y2="20" stroke="#334155" stroke-width="2" marker-end="url(#arrGuideGraph)"></line>
+                    <polyline points="46,118 186,38 270,38" fill="none" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+
+                    <text x="39" y="42" text-anchor="end" fill="#0f172a" font-size="10.5" font-weight="800" font-family="sans-serif">10</text>
+                    <text x="39" y="121" text-anchor="end" fill="#0f172a" font-size="10.5" font-weight="800" font-family="sans-serif">0</text>
+                    <text x="16" y="16" fill="#0f172a" font-size="10" font-weight="800" font-family="sans-serif">v (m/s)</text>
+                    <text x="186" y="132" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800" font-family="sans-serif">5</text>
+                    <text x="270" y="132" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800" font-family="sans-serif">8</text>
+                    <text x="292" y="132" text-anchor="middle" fill="#475569" font-size="10" font-weight="700" font-family="sans-serif">t (s)</text>
+                    <text x="116" y="56" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="800" font-family="sans-serif">a = +2 m/s&sup2;</text>
+                    <text x="228" y="30" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="800" font-family="sans-serif">a = 0</text>
+                    <text x="148" y="99" text-anchor="middle" fill="#0c4a6e" font-size="10" font-weight="800" font-family="sans-serif">L1 = 25 m</text>
+                    <text x="228" y="81" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="800" font-family="sans-serif">L2 = 30 m</text>
+                    <text x="165" y="148" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="800" font-family="sans-serif">&Delta;x total = L1 + L2 = 25 + 30 = 55 m</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HAL 3: Prosedur — Mengenal Variabel & Skenario -->
+          <article class="subpage" data-subpage="2" hidden>
+            <div class="subpage-body card card-compact">
+              <span class="badge badge-info">Prosedur 1 / 2</span>
+              <h2 class="card-title">Mengenal Variabel &amp; Kontrol Simulasi</h2>
+              <div class="var-grid">
+                <div class="var-card">
+                  <strong>Posisi Awal (<em>x</em><sub>0</sub>, m)</strong>
+                  <p>Letak mula-mula troli pada lintasan di saat <em>t</em> = 0 s. Nilai positif berarti di sebelah kanan titik acuan 0 m.</p>
+                </div>
+                <div class="var-card">
+                  <strong>Kecepatan Awal (<em>v</em><sub>0</sub>, m/s)</strong>
+                  <p>Besar dan arah kecepatan awal benda. Tanda (+) bergerak ke kanan, tanda (&minus;) bergerak ke kiri.</p>
+                </div>
+                <div class="var-card">
+                  <strong>Percepatan (<em>a</em>, m/s<sup>2</sup>)</strong>
+                  <p>Perubahan kecepatan setiap sekon. Atur <em>a</em> = 0 untuk mengamati GLB, atau <em>a</em> &ne; 0 untuk mengamati GLBB.</p>
+                </div>
+                <div class="var-card">
+                  <strong>Berhenti Otomatis (<em>v</em> = 0)</strong>
+                  <p>Aktifkan untuk simulasi pengereman mobil agar berhenti saat kecepatan nol; matikan untuk mengamati benda berbalik arah.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HAL 4: Prosedur — Langkah Praktikum -->
+          <article class="subpage" data-subpage="3" hidden>
+            <div class="subpage-body card card-compact">
+              <span class="badge badge-info">Prosedur 2 / 2</span>
+              <h2 class="card-title">Langkah-Langkah Praktikum Mandiri</h2>
+              <ol class="steps-list">
+                <li><strong>Pilih skenario</strong> pada menu <strong>3. Simulasi</strong> (GLB, GLBB Dipercepat, Pengereman, Gerak Bebas, atau Uji Susul 2 Mobil).</li>
+                <li><strong>Ubah variabel</strong> <em>x</em><sub>0</sub>, <em>v</em><sub>0</sub>, dan <em>a</em> memakai slider atau tombol <strong>&minus; / +</strong> agar mudah disentuh di layar kelas.</li>
+                <li><strong>Jalankan percobaan</strong> dengan tombol <strong>Jalankan</strong> (atau maju bertahap <strong>+0,5 s</strong>) sambil mengamati jejak titik dan grafik <em>v&ndash;t</em>.</li>
+                <li><strong>Rekam hasil</strong> dengan menekan <strong>Catat</strong> (minimal 3 skenario berbeda) agar data otomatis masuk ke tabel LKPD.</li>
+                <li><strong>Selesaikan LKPD</strong> (langkah 4): jawab 3 pertanyaan reflektif, kerjakan 5 soal evaluasi, lalu klik <strong>Unduh LKPD (.doc)</strong>.</li>
+              </ol>
+              <div class="guide-cta-row">
+                <button type="button" class="btn btn-primary btn-compact" data-go-step="simulasi">Masuk ke Simulasi Sekarang &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="subpage-nav">
+          <button type="button" class="btn btn-secondary" data-page-prev disabled>&larr; Halaman Sebelumnya</button>
+          <span class="page-indicator" data-page-indicator aria-live="polite">Halaman 1 dari 4</span>
+          <button type="button" class="btn btn-primary" data-page-next>Halaman Selanjutnya &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================================================
+           LANGKAH 3: SIMULASI INTERAKTIF DUA ARAH
+           ================================================== -->
+      <section class="screen" data-screen="simulasi" hidden aria-label="Simulasi Interaktif GLB dan GLBB">
+        <div class="sim-layout">
+
+          <!-- Baris preset skenario (minimal 3 skenario eksplorasi) -->
+          <div class="sim-presets" role="group" aria-label="Pilih skenario simulasi">
+            <button type="button" id="sim-preset-glb" class="btn btn-secondary btn-compact is-active" data-preset="glb">GLB</button>
+            <button type="button" id="sim-preset-acc" class="btn btn-secondary btn-compact" data-preset="dipercepat">GLBB Dipercepat</button>
+            <button type="button" id="sim-preset-dec" class="btn btn-secondary btn-compact" data-preset="diperlambat">Pengereman</button>
+            <button type="button" id="sim-preset-free" class="btn btn-secondary btn-compact" data-preset="bebas">Gerak Bebas</button>
+            <button type="button" id="sim-preset-duel" class="btn btn-secondary btn-compact" data-preset="menyusul">Uji Susul (A &amp; B)</button>
+          </div>
+
+          <!-- Area visual utama: Lintasan + Grafik real-time -->
+          <div class="sim-visual-grid">
+            <div class="sim-panel card card-compact">
+              <div class="sim-panel-head">
+                <h2 class="sim-panel-title">Lintasan &amp; Pita <em>Ticker Timer</em></h2>
+                <span id="sim-readout-state" class="badge badge-info">Siap dijalankan</span>
+              </div>
+              <canvas id="sim-track-canvas" class="sim-canvas" width="760" height="210" aria-label="Visualisasi lintasan gerak lurus dan pola titik ticker timer"></canvas>
+              <div class="sim-readouts" aria-live="polite">
+                <div class="readout-box"><span class="readout-lbl">Waktu (<em>t</em>)</span><strong id="sim-readout-t">0,00 s</strong></div>
+                <div class="readout-box"><span class="readout-lbl">Posisi (<em>x</em>)</span><strong id="sim-readout-x">0,0 m</strong></div>
+                <div class="readout-box"><span class="readout-lbl">Kecepatan (<em>v</em><sub>t</sub>)</span><strong id="sim-readout-v">4,0 m/s</strong></div>
+                <div class="readout-box"><span class="readout-lbl">Percepatan (<em>a</em>)</span><strong id="sim-readout-a">0,0 m/s&sup2;</strong></div>
+              </div>
+            </div>
+
+            <div class="sim-panel card card-compact">
+              <div class="sim-panel-head">
+                <h2 class="sim-panel-title">Grafik <em>v&ndash;t</em> &amp; <em>x&ndash;t</em></h2>
+                <span class="sim-legend-mini">Biru: <em>v</em> &bull; Oranye: <em>x</em></span>
+              </div>
+              <canvas id="sim-graph-canvas" class="sim-canvas" width="420" height="250" aria-label="Grafik kecepatan dan posisi terhadap waktu secara langsung"></canvas>
+            </div>
+          </div>
+
+          <!-- Panel kontrol bawah (mudah dijangkau pada IFP) -->
+          <div class="sim-controls-card card card-compact">
+            <div class="sim-sliders-grid">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="sim-input-x0"><em>x</em><sub>0</sub> (m)</label>
+                  <strong id="sim-x0-val">0</strong>
+                </div>
+                <div class="slider-row">
+                  <button type="button" class="btn btn-secondary btn-step" data-step-target="sim-input-x0" data-step-delta="-2" aria-label="Kurangi posisi awal">&minus;</button>
+                  <input type="range" id="sim-input-x0" min="0" max="40" step="2" value="0">
+                  <button type="button" class="btn btn-secondary btn-step" data-step-target="sim-input-x0" data-step-delta="2" aria-label="Tambah posisi awal">+</button>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="sim-input-v0"><em>v</em><sub>0</sub> (m/s)</label>
+                  <strong id="sim-v0-val">4</strong>
+                </div>
+                <div class="slider-row">
+                  <button type="button" class="btn btn-secondary btn-step" data-step-target="sim-input-v0" data-step-delta="-1" aria-label="Kurangi kecepatan awal">&minus;</button>
+                  <input type="range" id="sim-input-v0" min="-10" max="24" step="1" value="4">
+                  <button type="button" class="btn btn-secondary btn-step" data-step-target="sim-input-v0" data-step-delta="1" aria-label="Tambah kecepatan awal">+</button>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="sim-input-a"><em>a</em> (m/s<sup>2</sup>)</label>
+                  <strong id="sim-a-val">0,0</strong>
+                </div>
+                <div class="slider-row">
+                  <button type="button" class="btn btn-secondary btn-step" data-step-target="sim-input-a" data-step-delta="-0.5" aria-label="Kurangi percepatan">&minus;</button>
+                  <input type="range" id="sim-input-a" min="-5" max="5" step="0.5" value="0">
+                  <button type="button" class="btn btn-secondary btn-step" data-step-target="sim-input-a" data-step-delta="0.5" aria-label="Tambah percepatan">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-action-bar">
+              <div class="sim-opts-left">
+                <label class="toggle-chip" for="sim-auto-stop">
+                  <input type="checkbox" id="sim-auto-stop">
+                  <span>Berhenti saat <em>v</em> = 0</span>
+                </label>
+                <input type="text" id="sim-obs-note" class="lkpd-input sim-note-input" maxlength="60" placeholder="Catatan singkat (opsional)" aria-label="Catatan pengamatan singkat">
+              </div>
+
+              <div class="sim-btns-right">
+                <button type="button" id="btn-sim-play" class="btn btn-primary btn-compact">Jalankan</button>
+                <button type="button" id="btn-sim-step" class="btn btn-secondary btn-compact">+0,5 s</button>
+                <button type="button" id="btn-sim-record" class="btn btn-success btn-compact">Catat (<span id="sim-record-count">0</span>)</button>
+                <button type="button" id="btn-sim-reset" class="btn btn-danger-outline btn-compact">Reset</button>
+                <button type="button" class="btn btn-secondary btn-compact" data-go-step="lkpd">Ke LKPD &rarr;</button>
+              </div>
+            </div>
+
+            <p id="sim-feedback" class="sim-feedback" role="status" aria-live="polite">
+              Pilih skenario atau geser variabel lalu tekan Jalankan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================
+           LANGKAH 4: LKPD INTERAKTIF, EVALUASI & EKSPOR .DOC
+           ================================================== -->
+      <section class="screen" data-screen="lkpd" hidden aria-label="Lembar Kerja Peserta Didik dan Evaluasi">
+        <div class="subpage-container" data-page-scope="lkpd">
+
+          <!-- HAL 1: Identitas & Tabel Data Pengamatan (5 baris/halaman) -->
+          <article class="subpage" data-subpage="0">
+            <div class="subpage-body card card-compact lkpd-page-card">
+              <div class="lkpd-head-row">
+                <div>
+                  <h2 class="card-title lkpd-title-tight">Identitas &amp; Tabel Data Pengamatan</h2>
+                  <p class="lkpd-hint-inline">Data masuk otomatis dari tombol <strong>Catat</strong> pada menu Simulasi.</p>
+                </div>
+                <div class="lkpd-head-actions">
+                  <button type="button" class="btn btn-secondary btn-compact" data-go-step="simulasi">+ Ambil Data Simulasi</button>
+                  <button type="button" id="btn-clear-obs" class="btn btn-danger-outline btn-compact" disabled>Hapus Semua</button>
+                </div>
+              </div>
+
+              <div class="lkpd-identity-grid">
+                <div class="field-group">
+                  <label class="field-label" for="lkpd-student-name">Nama Murid</label>
+                  <input type="text" id="lkpd-student-name" class="lkpd-input" maxlength="80" autocomplete="name" placeholder="Ketik nama lengkap...">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="lkpd-group-name">Kelompok / Tim</label>
+                  <input type="text" id="lkpd-group-name" class="lkpd-input" maxlength="60" placeholder="Contoh: Kelompok 1 (Opsional)">
+                </div>
+              </div>
+
+              <div class="lkpd-table-wrap">
+                <table class="lkpd-table" aria-label="Tabel data pengamatan simulasi">
+                  <thead>
+                    <tr>
+                      <th class="col-no">No</th>
+                      <th class="col-scen">Skenario / Mode</th>
+                      <th class="col-num col-sec"><em>x</em><sub>0</sub> (m)</th>
+                      <th class="col-num col-sec"><em>v</em><sub>0</sub> (m/s)</th>
+                      <th class="col-num col-sec"><em>a</em> (m/s<sup>2</sup>)</th>
+                      <th class="col-num"><em>t</em> (s)</th>
+                      <th class="col-num"><em>x</em> (m)</th>
+                      <th class="col-num"><em>v</em><sub>t</sub> (m/s)</th>
+                      <th class="col-act">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lkpd-obs-tbody">
+                    <!-- Diisi otomatis oleh lkpd-evaluasi.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="lkpd-inner-pager">
+                <span id="obs-summary-label" class="obs-summary-text">0 baris pengamatan tersimpan</span>
+                <div class="inner-pager-controls">
+                  <button type="button" id="obs-page-prev" class="btn btn-secondary btn-mini" disabled aria-label="Halaman tabel sebelumnya">&lsaquo; Tabel</button>
+                  <span id="obs-page-info" class="inner-page-info">Tabel 1 / 1</span>
+                  <button type="button" id="obs-page-next" class="btn btn-secondary btn-mini" disabled aria-label="Halaman tabel berikutnya">Tabel &rsaquo;</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HAL 2: 3 Pertanyaan Analisis & Reflektif -->
+          <article class="subpage" data-subpage="1" hidden>
+            <div class="subpage-body card card-compact lkpd-page-card">
+              <div class="lkpd-head-row">
+                <h2 class="card-title lkpd-title-tight">Pertanyaan Analisis &amp; Reflektif</h2>
+                <span class="badge badge-info">Tersimpan otomatis ke .doc</span>
+              </div>
+
+              <div class="reflection-grid">
+                <div class="reflection-item">
+                  <label class="reflection-q" for="lkpd-ref-1">
+                    <strong>1.</strong> Bandingkan pola jarak titik <em>ticker timer</em> pada GLB, GLBB dipercepat, dan GLBB diperlambat!
+                  </label>
+                  <textarea id="lkpd-ref-1" class="lkpd-textarea" maxlength="600" placeholder="Tuliskan hasil pengamatanmu dari pita titik pada tiga skenario tersebut..."></textarea>
+                </div>
+
+                <div class="reflection-item">
+                  <label class="reflection-q" for="lkpd-ref-2">
+                    <strong>2.</strong> Bagaimana cara menentukan percepatan (<em>a</em>) dan perpindahan (&Delta;<em>x</em>) hanya dengan membaca grafik <em>v&ndash;t</em>?
+                  </label>
+                  <textarea id="lkpd-ref-2" class="lkpd-textarea" maxlength="600" placeholder="Jelaskan hubungan kemiringan garis dan luas daerah di bawah kurva v&ndash;t..."></textarea>
+                </div>
+
+                <div class="reflection-item">
+                  <label class="reflection-q" for="lkpd-ref-3">
+                    <strong>3.</strong> Mengapa pengemudi wajib menjaga jarak aman lebih jauh saat melaju lebih kencang jika dikaitkan dengan rumus <em>s</em><sub>henti</sub> = &minus;<em>v</em><sub>0</sub><sup>2</sup> / (2<em>a</em>)?
+                  </label>
+                  <textarea id="lkpd-ref-3" class="lkpd-textarea" maxlength="600" placeholder="Hubungkan perubahan kuadrat kecepatan awal dengan panjang jarak pengereman..."></textarea>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HAL 3: Evaluasi Penerapan (Soal 1 & 2) -->
+          <article class="subpage" data-subpage="2" hidden>
+            <div class="subpage-body card-grid-2">
+              <div class="card card-compact quiz-card" id="quiz-slot-1"></div>
+              <div class="card card-compact quiz-card" id="quiz-slot-2"></div>
+            </div>
+          </article>
+
+          <!-- HAL 4: Evaluasi Penerapan (Soal 3 & 4) -->
+          <article class="subpage" data-subpage="3" hidden>
+            <div class="subpage-body card-grid-2">
+              <div class="card card-compact quiz-card" id="quiz-slot-3"></div>
+              <div class="card card-compact quiz-card" id="quiz-slot-4"></div>
+            </div>
+          </article>
+
+          <!-- HAL 5: Evaluasi Penerapan (Soal 5 + Ilustrasi Vektor) -->
+          <article class="subpage" data-subpage="4" hidden>
+            <div class="subpage-body lkpd-q5-grid">
+              <div class="card card-compact quiz-card" id="quiz-slot-5"></div>
+              <div class="card card-tinted card-compact lkpd-q5-side">
+                <h3 class="card-title">Ilustrasi Arah Gerak Soal 5</h3>
+                <div class="svg-frame">
+                  <svg class="diagram-svg" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilustrasi benda dengan arah kecepatan awal positif ke kanan dan percepatan negatif ke kiri">
+                    <defs>
+                      <marker id="arrQ5V" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M0 1 L10 5 L0 9 z" fill="#0284c7"></path>
+                      </marker>
+                      <marker id="arrQ5A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M0 1 L10 5 L0 9 z" fill="#c2410c"></path>
+                      </marker>
+                    </defs>
+                    <rect x="4" y="4" width="292" height="182" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2"></rect>
+                    <text x="26" y="28" fill="#475569" font-size="11.5" font-weight="800" font-family="sans-serif">&larr; Arah kiri (&minus;)</text>
+                    <text x="274" y="28" text-anchor="end" fill="#0369a1" font-size="11.5" font-weight="800" font-family="sans-serif">Arah kanan (+) &rarr;</text>
+
+                    <!-- Troli -->
+                    <rect x="116" y="84" width="60" height="24" rx="5" fill="#0284c7"></rect>
+                    <circle cx="131" cy="112" r="7" fill="#0f172a"></circle>
+                    <circle cx="161" cy="112" r="7" fill="#0f172a"></circle>
+                    <text x="146" y="99" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="sans-serif">t = 0</text>
+
+                    <!-- Vektor v0 ke kanan -->
+                    <line x1="182" y1="90" x2="264" y2="90" stroke="#0284c7" stroke-width="4" marker-end="url(#arrQ5V)"></line>
+                    <text x="223" y="79" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="800" font-family="sans-serif">v&#8320; = +12 m/s</text>
+
+                    <!-- Vektor a ke kiri -->
+                    <line x1="110" y1="98" x2="34" y2="98" stroke="#c2410c" stroke-width="4" marker-end="url(#arrQ5A)"></line>
+                    <text x="72" y="79" text-anchor="middle" fill="#c2410c" font-size="12" font-weight="800" font-family="sans-serif">a = &minus;3 m/s&sup2;</text>
+
+                    <!-- Lintasan -->
+                    <line x1="20" y1="120" x2="280" y2="120" stroke="#334155" stroke-width="3.5"></line>
+                    <rect x="20" y="136" width="260" height="36" rx="8" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5"></rect>
+                    <text x="150" y="151" text-anchor="middle" fill="#0c4a6e" font-size="10.8" font-weight="800" font-family="sans-serif">Catatan kondisi:</text>
+                    <text x="150" y="165" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" font-family="sans-serif">Gerak bebas (tidak otomatis berhenti di v = 0)</text>
+                  </svg>
+                </div>
+                <div class="callout-box callout-blue callout-spaced">
+                  Ingat konsep <strong>GLBB</strong>: kecepatan berubah sesuai persamaan <em>v</em><sub>t</sub> = <em>v</em><sub>0</sub> + <em>a</em>&middot;<em>t</em> setiap sekon.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- HAL 6: Skor Akhir & Ekspor LKPD (.doc) -->
+          <article class="subpage" data-subpage="5" hidden>
+            <div class="subpage-body card-grid-2">
+              <div class="card card-compact summary-score-card">
+                <h2 class="card-title lkpd-title-tight">Ringkasan Skor &amp; Kelengkapan LKPD</h2>
+                <div class="score-hero-row">
+                  <div class="score-ring" id="lkpd-score-ring">
+                    <span id="lkpd-score-value" class="score-num">0</span>
+                    <span class="score-unit">/ 100</span>
+                  </div>
+                  <div class="score-meta">
+                    <p id="lkpd-score-caption" class="score-caption">Belum ada soal evaluasi yang dijawab.</p>
+                    <p id="lkpd-score-badge" class="score-badge-pill">Mulai kerjakan di Hal 3&ndash;5</p>
+                  </div>
+                </div>
+
+                <ul class="completion-list" id="lkpd-completion-list">
+                  <!-- Diisi otomatis oleh lkpd-evaluasi.js -->
+                </ul>
+
+                <div class="score-actions">
+                  <button type="button" id="btn-reset-quiz" class="btn btn-secondary btn-compact">Ulangi Evaluasi</button>
+                </div>
+              </div>
+
+              <div class="card card-tinted card-compact export-doc-card">
+                <h2 class="card-title lkpd-title-tight">Unduh Laporan LKPD (.doc)</h2>
+                <p class="card-text">Ekspor seluruh hasil praktikum secara luring ke dokumen <strong>Microsoft Word (.doc)</strong> yang siap dibuka dan diedit di Word, LibreOffice Writer, atau WPS Office.</p>
+
+                <ul class="doc-content-list">
+                  <li>Kop judul LKPD, nama murid/kelompok, dan tanggal pengisian</li>
+                  <li>Seluruh baris tabel data pengamatan (bukan hanya 5 baris aktif)</li>
+                  <li>3 jawaban pertanyaan analisis &amp; reflektif</li>
+                  <li>Ringkasan skor evaluasi beserta status 5 soal penerapan</li>
+                </ul>
+
+                <div class="export-action-area">
+                  <button type="button" id="btn-download-doc" class="btn btn-primary btn-lg export-btn">
+                    Unduh LKPD (.doc)
+                  </button>
+                  <p id="lkpd-export-status" class="export-status" role="status" aria-live="polite">
+                    File berformat .doc (aman &amp; bebas teks terpotong).
+                  </p>
+                </div>
+
+                <div class="export-next-row">
+                  <button type="button" class="btn btn-secondary btn-compact" data-go-step="kreator">Lanjut ke Identitas Kreator &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="subpage-nav">
+          <button type="button" class="btn btn-secondary" data-page-prev disabled>&larr; Halaman Sebelumnya</button>
+          <span class="page-indicator" data-page-indicator aria-live="polite">Halaman 1 dari 6</span>
+          <button type="button" class="btn btn-primary" data-page-next>Halaman Selanjutnya &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================================================
+           LANGKAH 5: IDENTITAS KREATOR & KREDIT ASET (AKHIR)
+           ================================================== -->
+      <section class="screen" data-screen="kreator" hidden aria-label="Identitas Kreator dan Kredit Aset">
+        <div class="card-grid-2">
+          <div class="card card-compact creator-card">
+            <span class="badge badge-info">Halaman Akhir</span>
+            <h2 class="card-title">Identitas Kreator</h2>
+            <p class="card-text">
+              Seluruh identitas penyusun dan kredit pengembangan ditempatkan pada halaman paling belakang sesuai ketentuan Ruang Murid.
+            </p>
+            <div class="creator-info-box">
+              <p class="creator-row"><strong>Nama Kreator Utama:</strong> <span>(Ganti dengan nama penyusun)</span></p>
+              <p class="creator-row"><strong>Tim Kolaborasi:</strong> <span>(Kosongkan atau cantumkan anggota tim)</span></p>
+              <p class="creator-row"><strong>Institusi / Mitra:</strong> <span>(Ganti dengan nama sekolah / instansi)</span></p>
+              <p class="creator-row"><strong>Tahun Penyusunan:</strong> <span>2026</span></p>
+            </div>
+            <div class="creator-actions">
+              <button type="button" class="btn btn-secondary btn-compact" data-go-step="lkpd">&larr; Kembali ke LKPD</button>
+              <button type="button" class="btn btn-primary btn-compact" data-go-step="cover">Ke Laman Muka</button>
+            </div>
+          </div>
+
+          <div class="card card-tinted card-compact creator-card">
+            <h2 class="card-title">Kredit Aset &amp; Lisensi Luring</h2>
+            <ul class="credit-list">
+              <li><strong>Grafis Vektor &amp; Simulasi:</strong> Ilustrasi SVG, diagram grafik, dan visualisasi HTML5 Canvas dibuat secara orisinal untuk berjalan 100% luring tanpa aset CDN eksternal.</li>
+              <li><strong>Audio Sintetis:</strong> Efek suara antarmuka dihasilkan secara lokal menggunakan Web Audio API (tanpa file audio pihak ketiga).</li>
+              <li><strong>Ekspor Dokumen:</strong> Pembuatan laporan Microsoft Word (<strong>.doc</strong>) diproses langsung di peramban pengguna tanpa pengiriman data ke server.</li>
+              <li><strong>Keterangan AI (Thumbnail CMS):</strong> Gambar sampul (<em>thumbnail</em>) materi ini dibuat oleh AI.</li>
+            </ul>
+            <div class="callout-box callout-blue callout-spaced">
+              Seluruh data isian murid hanya tersimpan sementara pada penyimpanan lokal peramban pengguna untuk mendukung privasi data anak.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================================================
+         FOOTER: Navigasi 5 Langkah (Zona Jangkauan IFP)
+         ================================================== -->
+    <footer class="stage-footer">
+      <nav class="step-nav" aria-label="Navigasi langkah utama">
+        <button type="button" class="step-btn is-active" data-go-step="cover">1. Cover</button>
+        <button type="button" class="step-btn" data-go-step="panduan">2. Panduan</button>
+        <button type="button" class="step-btn" data-go-step="simulasi">3. Simulasi</button>
+        <button type="button" class="step-btn" data-go-step="lkpd">4. LKPD</button>
+        <button type="button" class="step-btn" data-go-step="kreator">5. Kreator</button>
+      </nav>
+      <span id="status-toast" class="status-toast" role="status" aria-live="polite">Siap digunakan.</span>
+    </footer>
+
+  </div>
+
+  <!-- ==================================================
+       DIALOG KONFIRMASI INLINE (Pengganti confirm())
+       ================================================== -->
+  <div id="inline-confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal-card card card-compact">
+      <h3 id="confirm-title" class="card-title">Konfirmasi Tindakan</h3>
+      <p id="confirm-message" class="card-text">Apakah kamu yakin ingin melanjutkan?</p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel" class="btn btn-secondary btn-compact">Batal</button>
+        <button type="button" id="confirm-ok" class="btn btn-danger btn-compact">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/audio.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/simulation.js"></script>
+  <script src="./js/lkpd-evaluasi.js"></script>
+</body>
+</html>
