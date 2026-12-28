@@ -1,5 +1,6 @@
 /* ==========================================================
-   Design System Lab Maya GLB & GLBB — 16:9 Fluid IFP Ready
+   Design System & Layout 16:9 Fluid Tanpa Scroll (IFP Ready)
+   Lab Maya Gerak Lurus (GLB & GLBB) — 100% Offline
    Kompatibel: Chrome 64+, Edge 79+, Firefox 67+, Opera 51+, Safari 12+
    ========================================================== */
 
@@ -20,26 +21,33 @@
   --primary-soft: #e0f2fe;
   --primary-contrast: #ffffff;
 
-  --accent-a: #0284c7;      /* GLB / Benda A (biru) */
-  --accent-b: #c2410c;      /* GLBB / Benda B (oranye tua - ramah buta warna) */
+  --accent: #c2410c;
+  --accent-soft: #fff7ed;
+
   --success: #15803d;
   --success-soft: #dcfce7;
   --warning: #b45309;
-  --warning-soft: #fef3c7;
+  --warning-soft: #fffbeb;
   --danger: #b91c1c;
-  --danger-soft: #fee2e2;
+  --danger-soft: #fef2f2;
 
-  --radius-sm: 0.4em;
-  --radius-md: 0.65em;
+  --radius-sm: 0.45em;
+  --radius-md: 0.68em;
   --radius-lg: 0.9em;
-  --touch-min: 48px;        /* Nyaman untuk jari & stylus pada IFP */
+  --touch-min: 48px; /* Nyaman untuk jari & stylus pada panel IFP */
 }
+
+/* ---------------- Reset Dasar & Pencegahan Scroll ---------------- */
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html,
@@ -55,7 +63,8 @@ body {
   background-color: var(--bg-page);
   color: var(--text-main);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.4;
+  line-height: 1.38;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
@@ -64,22 +73,40 @@ body {
   justify-content: center;
 }
 
-/* ==========================================================
-   PANGGUNG 16:9 FLUID (Tanpa Kunci 1280x720 px agar Penuh di IFP 4K)
-   Lebar/tinggi & font-size dasar dihitung presisi oleh fitStage16x9()
-   ========================================================== */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.94em;
+  background-color: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 0.1em 0.35em;
+  border-radius: 0.28em;
+  font-weight: 700;
+}
+
+/* ---------------- Panggung Utama 16:9 Fluid ---------------- */
+/* Dimensi & font-size dasar diskalakan presisi oleh fitStage16x9() */
+
 .lab-stage {
   position: relative;
   width: 100vw;
-  height: 56.25vw;
+  height: 56.25vw; /* 9 / 16 */
   max-height: 100vh;
-  max-width: 177.78vh;
+  max-width: 177.78vh; /* 16 / 9 */
   background-color: var(--bg-stage);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   overflow: hidden;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   font-size: 16px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
 }
 
 .lab-stage.is-compact-portrait {
@@ -87,53 +114,47 @@ body {
   height: 100%;
   max-width: 100%;
   max-height: 100%;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-/* ==========================================================
-   HEADER & NAVIGASI LANGKAH
-   ========================================================== */
+/* ---------------- Header ---------------- */
+
 .stage-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.45em 1.1em;
+  padding: 0.38em 0.95em;
   background-color: var(--bg-card);
   border-bottom: 2px solid var(--border);
   min-width: 0;
-  z-index: 10;
 }
 
-.header-left {
+.header-brand {
   display: flex;
   align-items: center;
   min-width: 0;
-  margin-right: 0.6em;
+  flex-shrink: 1;
 }
 
-.brand-badge {
+.header-badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.25em 0.55em;
-  border-radius: var(--radius-sm);
+  padding: 0.2em 0.6em;
+  border-radius: 999px;
   background-color: var(--primary);
   color: var(--primary-contrast);
-  font-size: 0.78em;
-  font-weight: 800;
+  font-size: 0.68em;
+  font-weight: 900;
   letter-spacing: 0.05em;
   margin-right: 0.55em;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
-.header-title-wrap {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
 .header-title {
-  font-size: 0.92em;
-  font-weight: 800;
+  font-size: 0.98em;
+  font-weight: 900;
   color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
@@ -141,75 +162,26 @@ body {
 }
 
 .header-progress {
-  font-size: 0.72em;
-  font-weight: 600;
-  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.6em;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.progress-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.72em;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.74em;
+  font-weight: 800;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.step-nav {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  margin: 0 0.5em;
-}
-
-.step-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-min);
-  min-width: var(--touch-min);
-  padding: 0.28em 0.68em;
-  margin-right: 0.35em;
-  border: 2px solid var(--border);
-  border-radius: 999px;
-  background-color: var(--surface-soft);
-  color: var(--text-main);
-  font-size: 0.76em;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-}
-
-.step-pill:last-child {
-  margin-right: 0;
-}
-
-.step-pill:active {
-  transform: scale(0.97);
-}
-
-.step-pill.is-visited {
-  border-color: var(--primary);
-  background-color: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.step-pill.is-active {
-  border-color: var(--primary-dark);
-  background-color: var(--primary);
-  color: var(--primary-contrast);
-}
-
-.step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.45em;
-  height: 1.45em;
-  border-radius: 999px;
-  background-color: rgba(15, 23, 42, 0.12);
-  font-size: 0.88em;
-  font-weight: 800;
-  margin-right: 0.35em;
-}
-
-.step-pill.is-active .step-num {
-  background-color: rgba(255, 255, 255, 0.24);
 }
 
 .header-actions {
@@ -218,65 +190,21 @@ body {
   flex-shrink: 0;
 }
 
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--touch-min);
-  min-width: var(--touch-min);
-  padding: 0.3em 0.65em;
-  margin-left: 0.4em;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-soft);
-  color: var(--text-main);
-  font-size: 0.75em;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
+.header-actions .btn {
+  margin-left: 0.45em;
 }
 
-.icon-btn[hidden] {
-  display: none !important;
+.header-actions .btn:first-child {
+  margin-left: 0;
 }
 
-.icon-btn.is-muted {
-  border-color: var(--danger);
-  background-color: var(--danger-soft);
-  color: var(--danger);
-}
+/* ---------------- Body & Layar SPA ---------------- */
 
-.btn-icon {
-  width: 1.25em;
-  height: 1.25em;
-  flex-shrink: 0;
-}
-
-.icon-btn-label {
-  margin-left: 0.35em;
-  white-space: nowrap;
-}
-
-.audio-mute-mark {
-  display: none;
-}
-
-.icon-btn.is-muted .audio-wave {
-  display: none;
-}
-
-.icon-btn.is-muted .audio-mute-mark {
-  display: block;
-}
-
-/* ==========================================================
-   AREA KONTEN UTAMA & PAGINASI (ZERO-SCROLL)
-   ========================================================== */
 .stage-body {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  padding: 0.75em 1.15em;
+  padding: 0.62em 0.95em;
   display: flex;
   flex-direction: column;
 }
@@ -290,14 +218,15 @@ body {
   flex-direction: column;
 }
 
-.screen[hidden],
-.tab-panel[hidden],
-.subpage[hidden] {
-  display: none !important;
+.subpage-container {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.tab-panel,
-.subpage-container,
 .subpage {
   flex: 1 1 auto;
   min-width: 0;
@@ -314,91 +243,107 @@ body {
   overflow: hidden;
 }
 
-.screen-toolbar {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.6em;
-  min-width: 0;
-}
-
-.tab-bar {
-  display: flex;
-  align-items: center;
-}
-
-.tab-btn {
-  min-height: var(--touch-min);
-  padding: 0.35em 1em;
-  margin-right: 0.5em;
-  border: 2px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-card);
-  color: var(--text-main);
-  font-size: 0.85em;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.tab-btn.is-active {
-  border-color: var(--primary-dark);
-  background-color: var(--primary);
-  color: var(--primary-contrast);
-}
-
-.toolbar-hint {
-  font-size: 0.76em;
-  font-weight: 600;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
 .subpage-nav {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.55em;
-  margin-top: 0.55em;
-  border-top: 1px solid var(--border);
+  padding-top: 0.46em;
+  margin-top: 0.42em;
+  border-top: 1.5px solid var(--border);
 }
 
 .page-indicator {
-  font-size: 0.86em;
-  font-weight: 700;
+  font-size: 0.82em;
+  font-weight: 800;
   color: var(--text-muted);
+  white-space: nowrap;
+  padding: 0 0.6em;
 }
 
-/* ==========================================================
-   TOMBOL & KONTROL RAMAH SENTUH IFP
-   ========================================================== */
-button,
-input[type="range"],
-input[type="text"],
-select,
-textarea,
-.interactive-target {
-  min-height: var(--touch-min);
-  font-family: inherit;
-  touch-action: manipulation;
+/* ---------------- Footer & Navigasi 5 Langkah (IFP) ---------------- */
+
+.stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.36em 0.95em;
+  background-color: var(--bg-card);
+  border-top: 2px solid var(--border);
+  min-width: 0;
 }
+
+.step-nav {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.step-btn {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  padding: 0.28em 0.85em;
+  margin-right: 0.4em;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-soft);
+  color: var(--text-main);
+  font-size: 0.78em;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.step-btn:last-child {
+  margin-right: 0;
+}
+
+.step-btn.is-active {
+  background-color: var(--primary);
+  border-color: var(--primary-dark);
+  color: var(--primary-contrast);
+}
+
+.step-btn:active {
+  transform: scale(0.97);
+}
+
+.status-toast {
+  font-size: 0.76em;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 0.8em;
+  text-align: right;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------------- Tombol & Fokus Ramah Sentuh ---------------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--touch-min);
   min-height: var(--touch-min);
-  padding: 0.4em 1.05em;
-  border: 2px solid transparent;
+  min-width: var(--touch-min);
+  padding: 0.36em 0.95em;
   border-radius: var(--radius-sm);
-  font-size: 0.86em;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  border: 2px solid transparent;
+  font-size: 0.84em;
+  font-weight: 800;
+  line-height: 1.2;
   white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
 }
 
 .btn:active:not(:disabled) {
@@ -406,33 +351,64 @@ textarea,
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.48;
   cursor: not-allowed;
-}
-
-.btn-lg {
-  font-size: 0.98em;
-  padding: 0.6em 1.4em;
 }
 
 .btn-primary {
   background-color: var(--primary);
-  color: var(--primary-contrast);
   border-color: var(--primary-dark);
+  color: var(--primary-contrast);
 }
 
 .btn-secondary {
   background-color: var(--bg-card);
-  color: var(--text-main);
   border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.btn-secondary.is-active {
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.btn-success {
+  background-color: var(--success);
+  border-color: #166534;
+  color: #ffffff;
 }
 
 .btn-danger {
   background-color: var(--danger);
-  color: #ffffff;
   border-color: #7f1d1d;
+  color: #ffffff;
 }
 
+.btn-danger-outline {
+  background-color: var(--bg-card);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-lg {
+  font-size: 0.95em;
+  padding: 0.55em 1.25em;
+}
+
+.btn-compact {
+  min-height: var(--touch-min);
+  padding: 0.28em 0.78em;
+  font-size: 0.78em;
+}
+
+.btn-mini {
+  min-height: var(--touch-min);
+  padding: 0.2em 0.65em;
+  font-size: 0.74em;
+}
+
+/* Aturan :focus dan :focus-visible dipisah agar aman di Chrome 64+ / Safari 12+ */
 button:focus,
 input:focus,
 select:focus,
@@ -442,457 +418,96 @@ textarea:focus,
   outline-offset: 2px;
 }
 
-button:focus:not(:focus-visible) {
-  outline: none;
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.interactive-target:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
 }
 
-/* ==========================================================
-   KARTU, BADGE & GRID
-   ========================================================== */
+/* ---------------- Komponen Umum (Card, Badge, Callout, SVG) ---------------- */
+
 .card {
   background-color: var(--bg-card);
-  border: 2px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   padding: 0.9em 1.05em;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+}
+
+.card-compact {
+  padding: 0.68em 0.85em;
 }
 
 .card-tinted {
-  background-color: var(--primary-soft);
-  border-color: #7dd3fc;
+  background-color: #f0f9ff;
+  border-color: #bae6fd;
 }
 
 .card-grid-2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-gap: 0.85em;
-  gap: 0.85em;
+  grid-gap: 0.78em;
+  gap: 0.78em;
   height: 100%;
   min-height: 0;
+  min-width: 0;
 }
 
 .card-title {
-  margin: 0 0 0.45em 0;
-  font-size: 1.15em;
-  font-weight: 800;
+  margin: 0.2em 0 0.42em 0;
+  font-size: 1.12em;
+  font-weight: 900;
   color: var(--text-main);
+  line-height: 1.24;
 }
 
 .card-text {
-  margin: 0;
-  font-size: 0.92em;
-  color: var(--text-muted);
+  margin: 0 0 0.55em 0;
+  font-size: 0.86em;
+  color: var(--text-main);
+  line-height: 1.42;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2em 0.6em;
+  padding: 0.16em 0.62em;
   border-radius: 999px;
   font-size: 0.72em;
   font-weight: 800;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .badge-info {
   background-color: var(--primary-soft);
   color: var(--primary-dark);
+  border: 1px solid #bae6fd;
 }
 
-.badge-a {
-  background-color: var(--accent-a);
-  color: #ffffff;
-  margin-right: 0.4em;
-}
-
-.badge-b {
-  background-color: var(--accent-b);
-  color: #ffffff;
-  margin-right: 0.55em;
-}
-
-/* ==========================================================
-   LAMAN MUKA (COVER)
-   ========================================================== */
-.screen-cover {
-  justify-content: center;
-}
-
-.cover-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  grid-gap: 1.4em;
-  gap: 1.4em;
-  align-items: center;
-  height: 100%;
-  min-height: 0;
-}
-
-.cover-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding-left: 0.4em;
-}
-
-.eyebrow-tag {
-  margin: 0 0 0.6em 0;
-  font-size: 0.8em;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-
-.cover-title {
-  margin: 0 0 0.45em 0;
-  font-size: 2.35em;
-  line-height: 1.12;
-  font-weight: 900;
-  color: var(--text-main);
-}
-
-.cover-subtitle {
-  margin: 0 0 1.15em 0;
-  font-size: 1em;
-  color: var(--text-muted);
-  max-width: 34em;
-}
-
-.cover-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.cover-actions .btn {
-  margin-right: 0.7em;
-  margin-bottom: 0.5em;
-}
-
-.cover-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  min-height: 0;
-}
-
-.hero-svg {
-  width: 100%;
-  max-height: 100%;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-lg);
-  background-color: #ffffff;
-}
-
-/* ==========================================================
-   KERANGKA SIMULASI (3 ZONA ERGONOMIS IFP)
-   ========================================================== */
-.sim-shell {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-gap: 0.65em;
-  gap: 0.65em;
-  height: 100%;
-  min-height: 0;
-}
-
-.sim-top-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-  grid-gap: 0.75em;
-  gap: 0.75em;
-  min-height: 0;
-}
-
-.panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.5em;
-}
-
-.panel-label {
-  font-size: 0.88em;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.sim-canvas-slot {
-  flex: 1 1 auto;
-  min-height: 0;
-  border: 2px dashed var(--border-strong);
+.callout-box {
+  padding: 0.5em 0.72em;
   border-radius: var(--radius-sm);
-  background-color: var(--surface-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1em;
+  font-size: 0.8em;
+  line-height: 1.36;
+  font-weight: 600;
 }
 
-.slot-desc {
-  margin: 0;
-  font-size: 0.88em;
-  color: var(--text-muted);
-  max-width: 28em;
-}
-
-.slot-desc-inline {
-  font-size: 0.84em;
-  color: var(--text-muted);
-}
-
-.sim-dock {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.55em 0.9em;
-  background-color: var(--surface-soft);
-}
-
-.dock-left {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.dock-right {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.dock-right .btn {
-  margin-left: 0.55em;
-}
-
-/* ==========================================================
-   HALAMAN KREATOR
-   ========================================================== */
-.card-creator {
-  justify-content: center;
-  background-color: var(--bg-card);
-  border-color: var(--primary);
-}
-
-.creator-name {
-  margin: 0 0 0.25em 0;
-  font-size: 2em;
-  font-weight: 900;
-  color: var(--primary-dark);
-}
-
-.creator-org {
-  margin: 0 0 0.65em 0;
-  font-size: 1.05em;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-/* ==========================================================
-   FOOTER PERSISTEN
-   ========================================================== */
-.stage-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.45em 1.1em;
-  background-color: var(--bg-card);
-  border-top: 2px solid var(--border);
-  min-width: 0;
-}
-
-.footer-meta {
-  flex: 1 1 auto;
-  text-align: center;
-  min-width: 0;
-  padding: 0 0.6em;
-}
-
-.status-toast {
-  display: inline-block;
-  font-size: 0.78em;
-  font-weight: 700;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-/* ==========================================================
-   DIALOG KONFIRMASI INLINE (TANPA confirm/alert)
-   ========================================================== */
-.inline-dialog-backdrop {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background-color: rgba(15, 23, 42, 0.62);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 50;
-  padding: 1em;
-}
-
-.inline-dialog-backdrop[hidden] {
-  display: none !important;
-}
-
-.inline-dialog-card {
-  width: 100%;
-  max-width: 26em;
-  background-color: var(--bg-card);
-  border: 2px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 1.2em 1.3em;
-}
-
-.dialog-title {
-  margin: 0 0 0.45em 0;
-  font-size: 1.15em;
-  font-weight: 800;
-}
-
-.dialog-message {
-  margin: 0 0 1em 0;
-  font-size: 0.92em;
-  color: var(--text-muted);
-}
-
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.dialog-actions .btn {
-  margin-left: 0.55em;
-}
-
-/* ==========================================================
-   MODE RESPONSIF PONSEL POTRET (TETAP BEBAS SCROLL)
-   ========================================================== */
-.lab-stage.is-compact-portrait .step-text,
-.lab-stage.is-compact-portrait .icon-btn-label,
-.lab-stage.is-compact-portrait .toolbar-hint {
-  display: none;
-}
-
-.lab-stage.is-compact-portrait .step-num {
-  margin-right: 0;
-}
-
-.lab-stage.is-compact-portrait .step-pill {
-  padding: 0.2em;
-  margin-right: 0.22em;
-}
-
-.lab-stage.is-compact-portrait .cover-layout,
-.lab-stage.is-compact-portrait .card-grid-2,
-.lab-stage.is-compact-portrait .sim-top-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.lab-stage.is-compact-portrait .cover-title {
-  font-size: 1.6em;
-}
-
-.lab-stage.is-compact-portrait .sim-dock {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.lab-stage.is-compact-portrait .dock-left {
-  margin-bottom: 0.5em;
-}
-
-.lab-stage.is-compact-portrait .dock-right {
-  justify-content: space-between;
-}
-
-.lab-stage.is-compact-portrait .dock-right .btn {
-  margin-left: 0;
-  flex: 1 1 auto;
-}
-
-.lab-stage.is-compact-portrait .dock-right .btn:first-child {
-  margin-right: 0.4em;
-}
-
-@media (max-width: 720px) {
-  :root {
-    --touch-min: 44px;
-  }
-}
-
-@media (max-width: 960px) {
-  .step-text,
-  .icon-btn-label {
-    display: none;
-  }
-  .step-num {
-    margin-right: 0;
-  }
-  .step-pill {
-    padding: 0.2em 0.4em;
-  }
-}
-/* ==========================================================
-   TAHAP 3B: Gaya Cover, Teori SVG, Prosedur & Halaman Kreator
-   ========================================================== */
-
-sub,
-sup {
-  line-height: 0;
-  font-size: 0.74em;
-}
-
-.cover-features {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 0.9em;
-}
-
-.feature-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25em 0.7em;
-  margin-right: 0.45em;
-  margin-bottom: 0.35em;
-  border-radius: 999px;
-  border: 1.5px solid #7dd3fc;
+.callout-blue {
   background-color: var(--primary-soft);
+  border-left: 4px solid var(--primary);
   color: var(--primary-dark);
-  font-size: 0.76em;
-  font-weight: 800;
 }
 
-.card-compact {
-  padding: 0.72em 0.9em;
+.callout-spaced {
+  margin-top: 0.48em;
 }
 
-.card-compact .card-title {
-  margin-bottom: 0.38em;
-  font-size: 1.05em;
-}
-
-.card-text-sm {
-  margin: 0.45em 0 0 0;
-  font-size: 0.82em;
-  color: var(--text-muted);
-  line-height: 1.38;
-}
-
-/* Wadah SVG responsif tanpa mendorong tinggi kartu */
 .svg-frame {
   flex: 1 1 auto;
   min-height: 0;
@@ -901,6 +516,10 @@ sup {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background-color: #ffffff;
+  border: 1.5px solid #bae6fd;
+  border-radius: var(--radius-sm);
+  padding: 0.35em;
 }
 
 .diagram-svg {
@@ -911,378 +530,1430 @@ sup {
   display: block;
 }
 
-.legend-strip {
-  flex: 0 0 auto;
+.card-tinted.card-compact {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 0.38em;
+  flex-direction: column;
 }
 
-.pill-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2em 0.6em;
-  margin-right: 0.4em;
-  margin-top: 0.2em;
-  border-radius: 999px;
-  font-size: 0.72em;
-  font-weight: 800;
-  white-space: nowrap;
-}
+/* ---------------- LANGKAH 1: Laman Muka (Cover Bersih) ---------------- */
 
-.pill-blue {
-  background-color: #dbeafe;
-  color: #1e3a8a;
-}
-
-.pill-orange {
-  background-color: #ffedd5;
-  color: #9a3412;
-}
-
-.pill-slate {
-  background-color: #e2e8f0;
-  color: #334155;
-}
-
-/* Kartu Konsep Teori Hal 1 */
-.concept-list {
+.cover-layout {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  grid-gap: 0.4em;
-  gap: 0.4em;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  grid-gap: 1.15em;
+  gap: 1.15em;
+  align-items: center;
+  padding: 0.4em 0.35em;
 }
 
-.concept-item {
-  border-left: 4px solid var(--primary);
-  background-color: var(--surface-soft);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 0.38em 0.65em;
+.cover-content {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
+  min-width: 0;
   min-height: 0;
 }
 
-.concept-label {
-  font-size: 0.84em;
+.cover-title {
+  margin: 0.32em 0 0.3em 0;
+  font-size: 2.02em;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.cover-subtitle {
+  margin: 0 0 0.65em 0;
+  font-size: 0.92em;
+  color: var(--text-muted);
+  line-height: 1.44;
+}
+
+.cover-highlights {
+  margin: 0 0 0.95em 0;
+  padding-left: 1.25em;
+  font-size: 0.86em;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.cover-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cover-actions .btn {
+  margin-right: 0.6em;
+  margin-bottom: 0.3em;
+}
+
+.cover-actions .btn:last-child {
+  margin-right: 0;
+}
+
+.cover-visual {
+  height: 100%;
+  max-height: 22.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45em;
+  background-color: #ffffff;
+  border-color: #bae6fd;
+}
+
+/* ---------------- LANGKAH 2: Panduan & Teori ---------------- */
+
+.formula-list {
+  margin: 0.3em 0 0.55em 0;
+  padding-left: 1.2em;
+  font-size: 0.86em;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.var-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-gap: 0.72em;
+  gap: 0.72em;
+  margin-top: 0.48em;
+}
+
+.var-card {
+  background-color: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.68em 0.85em;
+  font-size: 0.86em;
+}
+
+.var-card strong {
+  display: block;
+  margin-bottom: 0.25em;
+  color: var(--primary-dark);
+  font-size: 1.03em;
+}
+
+.var-card p {
+  margin: 0;
+  color: var(--text-main);
+  line-height: 1.38;
+}
+
+.steps-list {
+  margin: 0.45em 0 0.75em 0;
+  padding-left: 1.35em;
+  font-size: 0.9em;
+  line-height: 1.58;
+  color: var(--text-main);
+}
+
+.steps-list li {
+  margin-bottom: 0.34em;
+}
+
+.guide-cta-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.35em;
+}
+
+/* ---------------- LANGKAH 3: Simulasi Interaktif ---------------- */
+
+.sim-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-gap: 0.45em;
+  gap: 0.45em;
+}
+
+.sim-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.sim-presets .btn {
+  flex: 1 1 0;
+  margin-right: 0.42em;
+  padding: 0.28em 0.5em;
+}
+
+.sim-presets .btn:last-child {
+  margin-right: 0;
+}
+
+.sim-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  grid-gap: 0.6em;
+  gap: 0.6em;
+  min-height: 0;
+  min-width: 0;
+}
+
+.sim-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 0.48em 0.68em;
+}
+
+.sim-panel-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3em;
+  min-width: 0;
+}
+
+.sim-panel-title {
+  margin: 0;
+  font-size: 0.88em;
+  font-weight: 900;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sim-legend-mini {
+  font-size: 0.7em;
   font-weight: 800;
   color: var(--primary-dark);
-  margin-bottom: 0.12em;
+  white-space: nowrap;
+  margin-left: 0.4em;
 }
 
-.concept-desc {
-  margin: 0;
-  font-size: 0.78em;
-  color: var(--text-main);
-  line-height: 1.3;
-}
-
-/* Callout & Rumus Teori Hal 2-3 */
-.callout-box {
+.sim-canvas {
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  object-fit: contain;
+  background-color: #f8fafc;
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
+  touch-action: none;
+}
+
+.sim-readouts {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-gap: 0.42em;
+  gap: 0.42em;
+  margin-top: 0.34em;
+}
+
+.readout-box {
+  background-color: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.2em 0.42em;
+  text-align: center;
+  min-width: 0;
+}
+
+.readout-lbl {
+  display: block;
+  font-size: 0.64em;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.readout-box strong {
+  display: block;
+  font-size: 0.84em;
+  font-weight: 900;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.sim-controls-card {
   padding: 0.45em 0.7em;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sim-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 0.7em;
+  gap: 0.7em;
+  margin-bottom: 0.36em;
+}
+
+.slider-group {
+  min-width: 0;
+}
+
+.slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76em;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.14em;
+}
+
+.slider-head strong {
+  color: var(--primary);
+  font-size: 1.05em;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.btn-step {
+  flex: 0 0 auto;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0;
+  font-size: 1.05em;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.slider-row input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: var(--touch-min);
+  margin: 0 0.35em;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.48em;
+  border-radius: 999px;
+  background-color: #cbd5e1;
+  border: 1px solid #94a3b8;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 999px;
+  background-color: var(--primary);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+  margin-top: -0.54em;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 0.48em;
+  border-radius: 999px;
+  background-color: #cbd5e1;
+  border: 1px solid #94a3b8;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 999px;
+  background-color: var(--primary);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+}
+
+.sim-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  margin-bottom: 0.28em;
+}
+
+.sim-opts-left {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 0.55em;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 0.62em;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-soft);
+  font-size: 0.74em;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+  cursor: pointer;
+  margin-right: 0.45em;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+
+.toggle-chip input[type="checkbox"] {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 0.4em 0 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sim-note-input {
+  max-width: 16em;
+  font-size: 0.76em !important;
+}
+
+.sim-btns-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sim-btns-right .btn {
+  margin-left: 0.36em;
+}
+
+.sim-btns-right .btn:first-child {
+  margin-left: 0;
+}
+
+.sim-feedback {
+  margin: 0;
+  padding: 0.24em 0.6em;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--primary-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status seret objek sentuh (helper universal drag) */
+.is-dragging {
+  opacity: 0.92;
+  z-index: 20;
+  cursor: grabbing;
+}
+
+/* ==========================================================
+   LANGKAH 4 (TAHAP 3D): LKPD Interaktif, Evaluasi 5 Soal & .doc
+   ========================================================== */
+
+.lkpd-page-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lkpd-head-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.42em;
+  min-width: 0;
+}
+
+.lkpd-title-tight {
+  margin: 0 !important;
+  font-size: 1.04em !important;
+}
+
+.lkpd-hint-inline {
+  margin: 0.12em 0 0 0;
+  font-size: 0.74em;
+  color: var(--text-muted);
+}
+
+.lkpd-head-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.lkpd-head-actions .btn {
+  margin-left: 0.45em;
+}
+
+/* Identitas Murid / Kelompok */
+.lkpd-identity-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-gap: 0.7em;
+  gap: 0.7em;
+  margin-bottom: 0.42em;
+}
+
+.field-group {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.78em;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-right: 0.5em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lkpd-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0.25em 0.65em;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--text-main);
+  font-size: 0.84em;
+  font-weight: 600;
+}
+
+/* Tabel Data Pengamatan (5 baris / halaman) */
+.lkpd-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+}
+
+.lkpd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78em;
+  table-layout: fixed;
+}
+
+.lkpd-table th,
+.lkpd-table td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid #e2e8f0;
+  padding: 0.24em 0.4em;
+  text-align: center;
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lkpd-table th:last-child,
+.lkpd-table td:last-child {
+  border-right: none;
+}
+
+.lkpd-table thead th {
+  background-color: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 800;
+  border-bottom: 2px solid #7dd3fc;
+  height: 2.3em;
+}
+
+.lkpd-table .col-no { width: 5.5%; }
+.lkpd-table .col-scen { width: 28%; text-align: left; }
+.lkpd-table .col-num { width: 9%; }
+.lkpd-table .col-act { width: 12.5%; }
+
+.lkpd-table td.cell-scen {
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.obs-note-sub {
+  display: block;
   font-size: 0.82em;
-  line-height: 1.34;
-  margin-bottom: 0.48em;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.callout-blue {
-  background-color: #e0f2fe;
-  border-left: 4px solid var(--accent-a);
-  color: #0c4a6e;
+.obs-params-mobile {
+  display: none;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--primary-dark);
 }
 
-.callout-orange {
-  background-color: #ffedd5;
-  border-left: 4px solid var(--accent-b);
-  color: #7c2d12;
+.lkpd-empty-cell {
+  padding: 1.8em 1em !important;
+  color: var(--text-muted);
+  font-size: 1.05em;
+  font-weight: 600;
+  white-space: normal !important;
 }
 
-.callout-spaced {
-  margin-top: 0.5em;
-  margin-bottom: 0;
+.btn-del-row {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  padding: 0.15em 0.55em;
+  border: 1.5px solid #fca5a5;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.9em;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.formula-grid {
+.lkpd-inner-pager {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.42em;
+}
+
+.obs-summary-text {
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.inner-pager-controls {
+  display: flex;
+  align-items: center;
+}
+
+.inner-page-info {
+  font-size: 0.78em;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0.55em;
+  white-space: nowrap;
+}
+
+/* Hal 2: Pertanyaan Analisis & Reflektif */
+.reflection-grid {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
   grid-template-rows: repeat(3, minmax(0, 1fr));
-  grid-gap: 0.42em;
-  gap: 0.42em;
+  grid-gap: 0.48em;
+  gap: 0.48em;
 }
 
-.formula-tile {
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--border);
-  padding: 0.35em 0.7em;
+.reflection-item {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   min-height: 0;
-}
-
-.formula-blue {
-  background-color: #f0f9ff;
-  border-color: #7dd3fc;
-}
-
-.formula-orange {
-  background-color: #fff7ed;
-  border-color: #fdba74;
-}
-
-.formula-math {
-  font-size: 1.08em;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.formula-note {
-  font-size: 0.74em;
-  color: var(--text-muted);
-  margin-top: 0.1em;
-}
-
-.mini-note {
-  margin-top: 0.42em;
-  padding: 0.38em 0.65em;
+  background-color: var(--surface-soft);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
-  background-color: var(--surface-soft);
-  border: 1.5px solid var(--border);
-  font-size: 0.78em;
-  color: var(--text-main);
+  padding: 0.42em 0.65em;
 }
 
-/* Tabel Ringkas Pola Ticker Timer Hal 4 */
-.summary-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.78em;
-  margin-top: 0.15em;
-}
-
-.summary-table th,
-.summary-table td {
-  border: 1.5px solid var(--border);
-  padding: 0.45em 0.45em;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.summary-table th {
-  background-color: var(--surface-soft);
-  color: var(--text-main);
-  font-weight: 800;
-}
-
-.summary-table small {
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.mini-tape {
-  width: 100%;
-  max-width: 8.5em;
-  height: auto;
-  display: block;
-}
-
-.badge-warn {
-  background-color: var(--warning);
-  color: #ffffff;
-}
-
-/* Daftar Alat Prosedur Hal 1 */
-.tool-legend-list {
-  margin: 0;
-  padding-left: 1.25em;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.reflection-q {
+  flex: 0 0 auto;
   font-size: 0.8em;
+  font-weight: 700;
   color: var(--text-main);
+  margin-bottom: 0.28em;
+  line-height: 1.28;
+}
+
+.lkpd-textarea {
+  flex: 1 1 auto;
+  min-height: 2.6em;
+  width: 100%;
+  resize: none;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.35em 0.55em;
+  background-color: #ffffff;
+  color: var(--text-main);
+  font-size: 0.8em;
   line-height: 1.32;
 }
 
-.tool-legend-list li {
-  margin-bottom: 0.2em;
-}
-
-/* Grid 5 Langkah Prosedur Hal 2 */
-.section-head-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.55em;
-}
-
-.section-head-row .card-title {
-  margin-bottom: 0;
-}
-
-.steps-grid-5 {
-  flex: 1 1 auto;
-  min-height: 0;
+/* Hal 3-5: Kartu Evaluasi 5 Soal */
+.lkpd-q5-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-gap: 0.6em;
-  gap: 0.6em;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  grid-gap: 0.8em;
+  gap: 0.8em;
+  height: 100%;
+  min-height: 0;
 }
 
-.step-card {
-  background-color: var(--surface-soft);
-  border: 2px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.65em 0.7em;
+.lkpd-q5-side {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  overflow: hidden;
 }
 
-.step-card-accent {
-  background-color: var(--primary-soft);
-  border-color: #38bdf8;
+.quiz-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
 }
 
-.step-card-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.8em;
-  height: 1.8em;
-  border-radius: 999px;
-  background-color: var(--primary);
-  color: #ffffff;
-  font-size: 0.86em;
-  font-weight: 900;
-  margin-bottom: 0.45em;
-  flex-shrink: 0;
-}
-
-.step-card-title {
-  margin: 0 0 0.35em 0;
-  font-size: 0.9em;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.step-card-text {
-  margin: 0;
-  font-size: 0.76em;
-  color: var(--text-muted);
-  line-height: 1.38;
-}
-
-.prosedur-cta-bar {
+.quiz-head {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 0.65em;
-  padding-top: 0.55em;
-  border-top: 1px solid var(--border);
+  margin-bottom: 0.35em;
 }
 
-.prosedur-cta-note {
-  font-size: 0.8em;
-  font-weight: 600;
+.quiz-num-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16em 0.62em;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 0.72em;
+  font-weight: 800;
+}
+
+.quiz-status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16em 0.6em;
+  border-radius: 999px;
+  background-color: var(--surface);
   color: var(--text-muted);
-  margin-right: 0.7em;
+  font-size: 0.7em;
+  font-weight: 800;
 }
 
-/* Halaman Akhir Kreator */
-.creator-avatar {
-  margin-bottom: 0.55em;
-  flex-shrink: 0;
+.quiz-status-chip.is-correct {
+  background-color: var(--success-soft);
+  color: var(--success);
 }
 
-.creator-avatar svg {
-  width: 4em;
-  height: 4em;
+.quiz-status-chip.is-wrong {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.quiz-prompt {
+  flex: 0 0 auto;
+  margin: 0 0 0.38em 0;
+  font-size: 0.84em;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.32;
+}
+
+.quiz-visual {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4em;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: #f8fafc;
+  padding: 0.28em;
+  overflow: hidden;
+}
+
+.quiz-visual svg {
+  width: 100%;
+  max-height: 6.4em;
+  height: auto;
   display: block;
 }
 
-.creator-meta-list {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 0.9em;
+.quiz-options-grid {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-gap: 0.42em;
+  gap: 0.42em;
+  margin-bottom: 0.4em;
 }
 
-.creator-actions {
+.quiz-options-stack {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 0.4em;
+  gap: 0.4em;
+  margin-bottom: 0.45em;
+}
+
+.quiz-opt-btn {
   display: flex;
   align-items: center;
+  text-align: left;
+  min-height: var(--touch-min);
+  width: 100%;
+  padding: 0.32em 0.6em;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--text-main);
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
-.credit-list {
-  margin: 0;
-  padding-left: 1.2em;
+.quiz-opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text-main);
+  font-size: 0.9em;
+  font-weight: 900;
+  margin-right: 0.45em;
+  flex-shrink: 0;
+}
+
+.quiz-opt-text {
+  min-width: 0;
+  word-wrap: break-word;
+}
+
+.quiz-opt-btn.is-correct {
+  border-color: var(--success);
+  background-color: var(--success-soft);
+  color: #14532d;
+}
+
+.quiz-opt-btn.is-correct .quiz-opt-key {
+  background-color: var(--success);
+  color: #ffffff;
+}
+
+.quiz-opt-btn.is-wrong {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+  color: #7f1d1d;
+}
+
+.quiz-opt-btn.is-wrong .quiz-opt-key {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.quiz-opt-btn.is-reveal-correct {
+  border-color: var(--success);
+  border-style: dashed;
+  background-color: #f0fdf4;
+  color: #14532d;
+}
+
+.quiz-feedback {
   flex: 1 1 auto;
   min-height: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.4em 0.65em;
+  background-color: var(--surface-soft);
+  border-left: 4px solid var(--border-strong);
+  font-size: 0.74em;
+  color: var(--text-muted);
+  line-height: 1.32;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.quiz-feedback.is-correct {
+  background-color: var(--success-soft);
+  border-left-color: var(--success);
+  color: #14532d;
+}
+
+.quiz-feedback.is-wrong {
+  background-color: var(--danger-soft);
+  border-left-color: var(--danger);
+  color: #7f1d1d;
+}
+
+/* Hal 6: Ringkasan Skor & Ekspor .doc */
+.summary-score-card,
+.export-doc-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.score-hero-row {
+  display: flex;
+  align-items: center;
+  margin: 0.45em 0;
+}
+
+.score-ring {
+  width: 6.2em;
+  height: 6.2em;
+  border-radius: 999px;
+  border: 6px solid var(--primary);
+  background-color: var(--primary-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 0.9em;
+}
+
+.score-ring.is-high {
+  border-color: var(--success);
+  background-color: var(--success-soft);
+}
+
+.score-ring.is-mid {
+  border-color: var(--warning);
+  background-color: var(--warning-soft);
+}
+
+.score-num {
+  font-size: 2em;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text-main);
+}
+
+.score-unit {
+  font-size: 0.74em;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.score-meta {
+  min-width: 0;
+}
+
+.score-caption {
+  margin: 0 0 0.35em 0;
+  font-size: 0.92em;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.score-badge-pill {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2em 0.65em;
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text-main);
+  font-size: 0.76em;
+  font-weight: 800;
+}
+
+.completion-list {
+  list-style: none;
+  margin: 0.25em 0;
+  padding: 0;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  font-size: 0.86em;
-  color: var(--text-main);
-  line-height: 1.4;
+  min-height: 0;
 }
 
-.credit-footnote {
-  margin: 0.55em 0 0 0;
-  padding-top: 0.45em;
-  border-top: 1px solid #7dd3fc;
+.completion-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.36em 0.65em;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.completion-state {
+  font-size: 0.9em;
+  font-weight: 800;
+  color: var(--warning);
+  white-space: nowrap;
+  margin-left: 0.5em;
+}
+
+.completion-item.is-done {
+  border-color: #86efac;
+  background-color: #f0fdf4;
+}
+
+.completion-item.is-done .completion-state {
+  color: var(--success);
+}
+
+.score-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.35em;
+}
+
+.doc-content-list {
+  margin: 0.45em 0;
+  padding-left: 1.25em;
+  font-size: 0.82em;
+  color: var(--text-main);
+  line-height: 1.42;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.export-action-area {
+  text-align: center;
+  padding: 0.55em;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  border: 2px dashed #38bdf8;
+}
+
+.export-btn {
+  width: 100%;
+  font-size: 1em;
+  padding: 0.6em 1em;
+}
+
+.export-status {
+  margin: 0.38em 0 0 0;
   font-size: 0.76em;
   font-weight: 700;
   color: var(--primary-dark);
 }
 
-/* Penyesuaian Mode Ponsel Potret (Zero-Scroll Tetap Terjaga) */
-.lab-stage.is-compact-portrait .card-grid-2 {
-  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+.export-status.is-error {
+  color: var(--danger);
 }
 
-.lab-stage.is-compact-portrait .steps-grid-5 {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(5, minmax(0, 1fr));
-  grid-gap: 0.35em;
-  gap: 0.35em;
+.export-next-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.45em;
 }
 
-.lab-stage.is-compact-portrait .step-card {
-  flex-direction: row;
-  align-items: center;
-  padding: 0.4em 0.55em;
+/* ---------------- LANGKAH 5: Identitas Kreator & Kredit ---------------- */
+
+.creator-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
-.lab-stage.is-compact-portrait .step-card-num {
+.creator-card .badge {
+  align-self: flex-start;
+}
+
+.creator-info-box {
+  background-color: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 0.68em 0.85em;
+  margin: 0.35em 0 auto 0;
+}
+
+.creator-row {
+  margin: 0 0 0.45em 0;
+  font-size: 0.86em;
+  line-height: 1.38;
+  color: var(--text-main);
+}
+
+.creator-row:last-child {
   margin-bottom: 0;
-  margin-right: 0.55em;
 }
 
-.lab-stage.is-compact-portrait .step-card-title {
-  margin-bottom: 0.1em;
-  margin-right: 0.4em;
-  white-space: nowrap;
+.creator-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.7em;
 }
 
-.lab-stage.is-compact-portrait .step-card-text {
-  font-size: 0.7em;
-  line-height: 1.25;
+.credit-list {
+  margin: 0.35em 0 auto 0;
+  padding-left: 1.25em;
+  font-size: 0.84em;
+  line-height: 1.48;
+  color: var(--text-main);
 }
 
-.lab-stage.is-compact-portrait .prosedur-cta-note {
+.credit-list li {
+  margin-bottom: 0.45em;
+}
+
+/* ---------------- Modal Konfirmasi Inline (Pengganti confirm()) ---------------- */
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  background-color: rgba(15, 23, 42, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1em;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 26em;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.35);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 0.75em;
+}
+
+.modal-actions .btn {
+  margin-left: 0.55em;
+}
+
+.modal-actions .btn:first-child {
+  margin-left: 0;
+}
+
+/* ==========================================================
+   RESPONSIF LAYAR KECIL & PONSEL POTRET (Zero-Scroll Tetap Terjaga)
+   ========================================================== */
+
+@media (max-width: 720px) {
+  :root {
+    --touch-min: 44px;
+  }
+}
+
+.lab-stage.is-compact-portrait .stage-header {
+  flex-wrap: wrap;
+  padding: 0.32em 0.6em;
+}
+
+.lab-stage.is-compact-portrait .header-badge {
   display: none;
 }
 
-.lab-stage.is-compact-portrait .prosedur-cta-bar {
-  justify-content: center;
+.lab-stage.is-compact-portrait .header-title {
+  font-size: 0.86em;
+}
+
+.lab-stage.is-compact-portrait .header-progress {
+  order: 3;
+  flex: 0 0 100%;
+  justify-content: flex-start;
+  padding: 0.2em 0 0 0;
+}
+
+.lab-stage.is-compact-portrait .progress-label {
+  font-size: 0.68em;
+  padding: 0.12em 0.52em;
+}
+
+.lab-stage.is-compact-portrait .stage-body {
+  padding: 0.42em 0.55em;
+}
+
+.lab-stage.is-compact-portrait .stage-footer {
+  padding: 0.3em 0.45em;
+}
+
+.lab-stage.is-compact-portrait .step-nav {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.lab-stage.is-compact-portrait .step-btn {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.2em 0.15em;
+  margin-right: 0.25em;
+  font-size: 0.64em;
+}
+
+.lab-stage.is-compact-portrait .step-btn:last-child {
+  margin-right: 0;
+}
+
+.lab-stage.is-compact-portrait .status-toast {
+  display: none;
+}
+
+/* Cover Potret */
+.lab-stage.is-compact-portrait .cover-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-gap: 0.55em;
+  gap: 0.55em;
+  padding: 0.2em 0;
+}
+
+.lab-stage.is-compact-portrait .cover-title {
+  font-size: 1.48em;
+}
+
+.lab-stage.is-compact-portrait .cover-subtitle,
+.lab-stage.is-compact-portrait .cover-highlights {
+  font-size: 0.78em;
+  margin-bottom: 0.5em;
+}
+
+.lab-stage.is-compact-portrait .cover-actions .btn-lg {
+  font-size: 0.8em;
+  padding: 0.4em 0.85em;
+}
+
+/* Grid 2 Kolom -> 1 Kolom pada Potret */
+.lab-stage.is-compact-portrait .card-grid-2 {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  grid-gap: 0.45em;
+  gap: 0.45em;
+}
+
+.lab-stage.is-compact-portrait .var-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 0.4em;
+  gap: 0.4em;
+}
+
+.lab-stage.is-compact-portrait .var-card,
+.lab-stage.is-compact-portrait .steps-list {
+  font-size: 0.78em;
+  line-height: 1.32;
+}
+
+/* Simulasi Potret */
+.lab-stage.is-compact-portrait .sim-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-gap: 0.28em;
+  gap: 0.28em;
+}
+
+.lab-stage.is-compact-portrait .sim-presets .btn {
+  margin-right: 0;
+  min-height: 44px;
+  font-size: 0.68em;
+  padding: 0.2em 0.35em;
+}
+
+.lab-stage.is-compact-portrait .sim-visual-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-gap: 0.38em;
+  gap: 0.38em;
+}
+
+.lab-stage.is-compact-portrait .sim-sliders-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 0.2em;
+  gap: 0.2em;
+  margin-bottom: 0.25em;
+}
+
+.lab-stage.is-compact-portrait .slider-group {
+  display: flex;
+  align-items: center;
+}
+
+.lab-stage.is-compact-portrait .slider-head {
+  flex: 0 0 5.4em;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 0;
+  margin-right: 0.35em;
+  font-size: 0.68em;
+}
+
+.lab-stage.is-compact-portrait .slider-row {
+  flex: 1 1 auto;
+}
+
+.lab-stage.is-compact-portrait .btn-step {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.lab-stage.is-compact-portrait .slider-row input[type="range"] {
+  min-height: 44px;
+}
+
+.lab-stage.is-compact-portrait .sim-action-bar {
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 0.2em;
+}
+
+.lab-stage.is-compact-portrait .sim-opts-left {
+  margin-right: 0;
+  margin-bottom: 0.25em;
+}
+
+.lab-stage.is-compact-portrait .toggle-chip {
+  min-height: 44px;
+  font-size: 0.68em;
+}
+
+.lab-stage.is-compact-portrait .sim-note-input {
+  max-width: none;
+  min-height: 44px;
+}
+
+.lab-stage.is-compact-portrait .sim-btns-right {
+  justify-content: space-between;
+}
+
+.lab-stage.is-compact-portrait .sim-btns-right .btn {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.18em 0.2em;
+  margin-left: 0.24em;
+  font-size: 0.66em;
+}
+
+.lab-stage.is-compact-portrait .sim-btns-right .btn:first-child {
+  margin-left: 0;
+}
+
+.lab-stage.is-compact-portrait .sim-feedback {
+  font-size: 0.66em;
+}
+
+/* LKPD & Evaluasi Potret (Tahap 3D + Tambalan Sentuh Tahap 3E) */
+.lab-stage.is-compact-portrait .lkpd-identity-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 0.25em;
+  gap: 0.25em;
+}
+
+.lab-stage.is-compact-portrait .lkpd-hint-inline {
+  display: none;
+}
+
+.lab-stage.is-compact-portrait .lkpd-table .col-sec {
+  display: none;
+}
+
+.lab-stage.is-compact-portrait .lkpd-table .col-no { width: 9%; }
+.lab-stage.is-compact-portrait .lkpd-table .col-scen { width: 41%; }
+.lab-stage.is-compact-portrait .lkpd-table .col-num { width: 12%; }
+.lab-stage.is-compact-portrait .lkpd-table .col-act { width: 14%; }
+
+.lab-stage.is-compact-portrait .obs-params-mobile {
+  display: block;
+}
+
+.lab-stage.is-compact-portrait .btn-del-row {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.lab-stage.is-compact-portrait .lkpd-q5-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  grid-gap: 0.4em;
+  gap: 0.4em;
+}
+
+.lab-stage.is-compact-portrait .quiz-visual svg {
+  max-height: 3.4em;
+}
+
+.lab-stage.is-compact-portrait .quiz-prompt {
+  font-size: 0.74em;
+  line-height: 1.22;
+}
+
+.lab-stage.is-compact-portrait .quiz-opt-btn {
+  min-height: 44px;
+  font-size: 0.7em;
+  padding: 0.2em 0.4em;
+}
+
+.lab-stage.is-compact-portrait .quiz-feedback {
+  font-size: 0.66em;
+  line-height: 1.2;
+}
+
+.lab-stage.is-compact-portrait .score-ring {
+  width: 4.5em;
+  height: 4.5em;
+  border-width: 4px;
+}
+
+.lab-stage.is-compact-portrait .score-num {
+  font-size: 1.4em;
+}
+
+.lab-stage.is-compact-portrait .doc-content-list {
+  font-size: 0.72em;
+  line-height: 1.26;
+}
+
+.lab-stage.is-compact-portrait .creator-row,
+.lab-stage.is-compact-portrait .credit-list {
+  font-size: 0.76em;
+  line-height: 1.34;
+}
+
+.lab-stage.is-compact-portrait .page-indicator {
+  font-size: 0.74em;
 }
